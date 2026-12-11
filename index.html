@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.30">
+<meta name="wazalab-version" content="0.31">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -188,6 +188,8 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
   .techitem .cn{font-size:14px;font-weight:700;}
   .techitem .jpen{font-size:11px;color:var(--muted);margin-top:2px;}
   .techitem .jpen .roma{color:var(--gold);}
+  .techitem .done{float:right;color:#43d17c;font-size:11px;font-weight:700;}
+  #techProgress{margin-top:10px;font-size:12px;color:var(--muted);text-align:center;}
   #detail{display:none;flex-direction:column;gap:10px;}
   #detail .dhead .cn{font-size:18px;font-weight:900;}
   #detail .dhead .jp{font-size:13px;color:var(--gold);margin-top:2px;}
@@ -309,7 +311,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.30</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.31</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -331,6 +333,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <aside class="panel" id="panel-left">
     <h3>技一览 · TECHNIQUES</h3>
     <div id="techlist"></div>
+    <div id="techProgress"></div>
   </aside>
 
   <!-- center: stage -->
@@ -645,8 +648,8 @@ zh:{
   touch:{block:['防','防御'],mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突'},
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
-  replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放',
-  footer:['WazaLab v0.30 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
+  footer:['WazaLab v0.31 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -679,8 +682,8 @@ en:{
   touch:{block:['Block','hold'],mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch'},
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
-  replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY',
-  footer:['WazaLab v0.30 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
+  footer:['WazaLab v0.31 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -713,8 +716,8 @@ ja:{
   touch:{block:['防御','長押し'],mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き'},
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
-  replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生',
-  footer:['WazaLab v0.30 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
+  footer:['WazaLab v0.31 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -1352,16 +1355,28 @@ function syncReplayBtn(){
   b.title=S.replayTip;
   b.classList.toggle('on',replaySlow!==1);
 }
+// v0.31: 教学进度——看完某技法最后一步即标记已学,localStorage 持久化
+let learnedSet=(function(){ try{ const a=JSON.parse(localStorage.getItem('wazalab_learned')||'[]'); return new Set(Array.isArray(a)?a:[]); }catch(e){ return new Set(); } })();
+function markLearned(id){
+  if(learnedSet.has(id)) return false;
+  learnedSet.add(id);
+  try{ localStorage.setItem('wazalab_learned',JSON.stringify([...learnedSet])); }catch(e){}
+  renderTechList();
+  return true;
+}
 const techlistEl=document.getElementById('techlist');
 function renderTechList(){
   techlistEl.innerHTML='';
   for(const t of TECHNIQUES){
     const d=document.createElement('div');
     d.className='techitem'+(t===dojoTech?' active':'');
-    d.innerHTML=`<div class="cn">${techName(t)}</div><div class="jpen"><span class="jp">${t.jp}</span> · <span class="roma">${t.roma}</span></div>`;
+    const done=learnedSet.has(t.id)?`<span class="done">${(STR[LANG]||STR.zh).learned}</span>`:'';
+    d.innerHTML=`<div class="cn">${techName(t)}${done}</div><div class="jpen"><span class="jp">${t.jp}</span> · <span class="roma">${t.roma}</span></div>`;
     d.onclick=()=>{ dojoTech=t; dojoStep=0; dojoT=0; stopReplay(); demoFighter.trail=[]; renderTechList(); renderDetail(); };
     techlistEl.appendChild(d);
   }
+  const tp=document.getElementById('techProgress');
+  if(tp) tp.textContent=(STR[LANG]||STR.zh).progress(TECHNIQUES.filter(t=>learnedSet.has(t.id)).length,TECHNIQUES.length);
 }
 function renderDetail(){
   document.getElementById('detail').style.display='flex';
@@ -1396,6 +1411,7 @@ function renderDetail(){
   const LBL=STATLBL[LANG];
   st.innerHTML=Object.entries(dojoTech.stats).map(([k,v])=>
     `<div class="stat"><label>${LBL[k]}</label><div class="bar"><i style="width:${v*20}%"></i></div><span>${v}/5</span></div>`).join('');
+  if(dojoStep===dojoTech.steps.length-1) markLearned(dojoTech.id); // v0.31: 看完最后一步=已学
 }
 // 教学演示:循环当前步骤的动作片段(前一关键帧→当前关键帧 + 停顿)
 function dojoPose(t){
