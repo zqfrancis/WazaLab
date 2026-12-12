@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.31">
+<meta name="wazalab-version" content="0.32">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -175,9 +175,10 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
 
   /* ---------- tutorial side panels ---------- */
   aside.panel{
-    width:300px;flex:0 0 300px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:14px;display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;
+    width:300px;flex:0 1 300px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:14px;display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto;overflow-x:hidden;
   }
+  aside.panel>*{min-width:0;} /* v0.32: 子项可收缩,防 BREAKDOWN 面板横向裁切 */
   aside.panel h3{font-size:14px;font-weight:900;color:var(--gold);letter-spacing:1px;border-bottom:1px solid var(--line);padding-bottom:8px;}
   #techlist{display:flex;flex-direction:column;gap:8px;}
   .techitem{
@@ -204,16 +205,17 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
   .applybox{background:#232838;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;}
   .applybox h4{font-size:13px;margin:0 0 6px;color:var(--gold);}
   .applybox p{font-size:13px;line-height:1.7;color:#d6dbe8;margin:0;}
-  .stepnav{display:flex;gap:8px;align-items:center;justify-content:space-between;}
+  .stepnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;} /* v0.32: 5 个按钮在 272px 面板内一行放不下,改两行 */
   .stepnav button{
     cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--white);
-    font-family:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:8px 16px;
+    font-family:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:8px 12px;white-space:nowrap;
   }
   .stepnav button:disabled{opacity:.35;cursor:default;}
   .stepnav button:not(:disabled):active{background:var(--red);border-color:var(--red);}
-  #btnSlow{padding:8px 12px!important;white-space:nowrap;}
+  #btnPrev{order:1;} #stepdots{order:2;} #btnNext{order:3;}
+  #btnSlow{order:4;flex:1 1 40%;padding:8px 12px!important;white-space:nowrap;}
   #btnSlow.on{background:#4a3510;border-color:var(--gold);color:var(--gold);} /* v0.24: 慢动作开启高亮 */
-  #btnReplay{padding:8px 12px!important;white-space:nowrap;}
+  #btnReplay{order:5;flex:1 1 40%;padding:8px 12px!important;white-space:nowrap;}
   #btnReplay.on{background:#4a3510;border-color:var(--gold);color:var(--gold);} /* v0.29: 回放开启高亮 */
   #stepdots{display:flex;gap:6px;}
   #stepdots span{width:9px;height:9px;border-radius:50%;background:var(--line);}
@@ -240,7 +242,7 @@ body[data-mode="spar"] #panel-left, body[data-mode="demo"] #panel-left, body[dat
   body[data-mode="dojo"] #hintbar, body[data-mode="dojo"] #touchpad{display:none;}
   body[data-mode="dojo"] #hud{display:none;}
 
-  @media (max-width:900px){
+  @media (max-width:1080px){ /* v0.32: 原 900px 时 901-1080 舞台只剩 240-420px,提前堆叠 */
     main{flex-direction:column;}
     aside.panel{width:100%;flex:none;max-height:none;}
     #panel-left{order:2;} #stage-wrap{order:1;width:100%;} #panel-right{order:3;}
@@ -311,7 +313,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.31</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.32</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -649,7 +651,7 @@ zh:{
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
-  footer:['WazaLab v0.31 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.32 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -683,7 +685,7 @@ en:{
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
-  footer:['WazaLab v0.31 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.32 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -717,7 +719,7 @@ ja:{
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
-  footer:['WazaLab v0.31 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.32 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
