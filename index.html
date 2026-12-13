@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.33">
+<meta name="wazalab-version" content="0.34">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -191,6 +191,26 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
   .techitem .jpen .roma{color:var(--gold);}
   .techitem .done{float:right;color:#43d17c;font-size:11px;font-weight:700;}
   #techProgress{margin-top:10px;font-size:12px;color:var(--muted);text-align:center;}
+  /* v0.34: 站姿库(左栏列表 + 右栏详情,原创俯视脚位图) */
+  #stancelist{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .stanceitem{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel2);transition:all .15s;}
+  .stanceitem:hover{border-color:var(--red-d);}
+  .stanceitem.active{border-color:var(--red);background:#26141a;box-shadow:0 0 0 1px var(--red);}
+  .stanceitem .cn{font-size:13px;font-weight:700;}
+  .stanceitem .jpen{font-size:10.5px;color:var(--muted);margin-top:2px;}
+  .stanceitem .jpen .roma{color:var(--gold);}
+  #stanceSoon{font-size:11.5px;color:var(--muted);text-align:center;}
+  #stanceDetail{display:none;flex-direction:column;gap:10px;}
+  #stanceDetail .dhead .cn{font-size:18px;font-weight:900;}
+  #stanceDetail .dhead .jp{font-size:13px;color:var(--gold);margin-top:2px;}
+  .stsvg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;}
+  .stsvg svg{width:100%;height:auto;display:block;}
+  .stsvg .stcap{font-size:11px;color:var(--muted);text-align:center;margin-top:2px;}
+  .strow{display:flex;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.65;color:#d6dbe8;}
+  .strow label{flex:none;width:52px;color:var(--gold);font-weight:700;}
+  .stwbar{display:flex;height:18px;border-radius:6px;overflow:hidden;border:1px solid var(--line);font-size:11px;font-weight:700;}
+  .stwbar .wf{background:linear-gradient(90deg,var(--red),var(--red-d));color:#fff;display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;}
+  .stwbar .wb{background:#2a3044;color:#cfd6ea;display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;}
   #detail{display:none;flex-direction:column;gap:10px;}
   #detail .dhead .cn{font-size:18px;font-weight:900;}
   #detail .dhead .jp{font-size:13px;color:var(--gold);margin-top:2px;}
@@ -247,6 +267,7 @@ body[data-mode="spar"] #panel-left, body[data-mode="demo"] #panel-left, body[dat
     aside.panel{width:100%;flex:none;max-height:none;}
     #panel-left{order:2;} #stage-wrap{order:1;width:100%;} #panel-right{order:3;}
     #techlist{flex-direction:row;overflow-x:auto;padding-bottom:4px;}
+    #stancelist{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
     .techitem{flex:0 0 150px;}
     #roundmsg h2{font-size:40px;}
   }
@@ -313,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.33</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.34</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -336,6 +357,9 @@ body[data-mode="demo"] #demoHint{display:block;}
     <h3>技一览 · TECHNIQUES</h3>
     <div id="techlist"></div>
     <div id="techProgress"></div>
+    <h3 id="stanceHead" style="margin-top:6px;">站姿库 · STANCES</h3>
+    <div id="stancelist"></div>
+    <div id="stanceSoon"></div>
   </aside>
 
   <!-- center: stage -->
@@ -411,6 +435,7 @@ body[data-mode="demo"] #demoHint{display:block;}
       <div class="stats" id="dStats"></div>
       <button id="goSpar">⚔️ <span id="goSparTxt">去对战试试</span> →</button>
     </div>
+    <div id="stanceDetail"></div>
   </aside>
 </main>
 
@@ -651,7 +676,9 @@ zh:{
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
-  footer:['WazaLab v0.33 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  stanceHead:'站姿库 · STANCES', stanceSoon:'S8–S14 明日补齐（鹤足立 … 组手立）', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
+  stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
+  footer:['WazaLab v0.34 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -685,7 +712,9 @@ en:{
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
-  footer:['WazaLab v0.33 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  stanceHead:'Stance Library · 立ち方', stanceSoon:'S8–S14 coming tomorrow (Tsuruashi … Kumite)', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
+  stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
+  footer:['WazaLab v0.34 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -719,7 +748,9 @@ ja:{
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
-  footer:['WazaLab v0.33 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S8–S14 は明日追加（鶴足立ち … 組手立ち）', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
+  stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
+  footer:['WazaLab v0.34 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -865,6 +896,7 @@ function applyLang(){
   syncSlowBtn(); // v0.24: 慢放按钮随语言更新
   syncReplayBtn(); // v0.29: 回放按钮随语言更新
   renderTechList();
+  renderStanceList(); // v0.34: 站姿库随语言重绘
   renderDetail();
 }
 
@@ -1371,16 +1403,18 @@ function renderTechList(){
   techlistEl.innerHTML='';
   for(const t of TECHNIQUES){
     const d=document.createElement('div');
-    d.className='techitem'+(t===dojoTech?' active':'');
+    d.className='techitem'+(t===dojoTech&&!dojoStance?' active':'');
     const done=learnedSet.has(t.id)?`<span class="done">${(STR[LANG]||STR.zh).learned}</span>`:'';
     d.innerHTML=`<div class="cn">${techName(t)}${done}</div><div class="jpen"><span class="jp">${t.jp}</span> · <span class="roma">${t.roma}</span></div>`;
-    d.onclick=()=>{ dojoTech=t; dojoStep=0; dojoT=0; stopReplay(); demoFighter.trail=[]; renderTechList(); renderDetail(); };
+    d.onclick=()=>{ dojoTech=t; dojoStep=0; dojoT=0; dojoStance=null; stopReplay(); demoFighter.trail=[]; renderTechList(); renderStanceList(); renderDetail(); };
     techlistEl.appendChild(d);
   }
   const tp=document.getElementById('techProgress');
   if(tp) tp.textContent=(STR[LANG]||STR.zh).progress(TECHNIQUES.filter(t=>learnedSet.has(t.id)).length,TECHNIQUES.length);
 }
 function renderDetail(){
+  if(dojoStance){ renderStanceDetail(); return; } // v0.34: 选中站姿时右栏显示站姿详情
+  document.getElementById('stanceDetail').style.display='none';
   document.getElementById('detail').style.display='flex';
   document.getElementById('dCn').textContent=techName(dojoTech);
   document.getElementById('dJp').innerHTML=`<span class="jp">${dojoTech.jp}</span> · ${dojoTech.roma}`;
@@ -1415,6 +1449,107 @@ function renderDetail(){
     `<div class="stat"><label>${LBL[k]}</label><div class="bar"><i style="width:${v*20}%"></i></div><span>${v}/5</span></div>`).join('');
   if(dojoStep===dojoTech.steps.length-1) markLearned(dojoTech.id); // v0.31: 看完最后一步=已学
 }
+/* ================= 站姿库 v0.34 (S1–S7;S8–S14 明日补齐) =================
+   要点按训练手册提炼,俯视脚位图为原创程序化 SVG(非书页扫描)。
+   feet: 俯视图坐标(正面朝上),l/r = 左/右脚中心,la/ra = 脚尖转角(度,正=顺时针外/内撇见各条);
+   weight: [前脚%, 后脚%]; pose: 舞台侧视静态姿势 P()。 */
+const STANCES=[
+{ id:'S1', cn:'不动立', jp:'不動立ち', roma:'Fudo Dachi', en:'Fudo Dachi (Natural Stance)',
+  feet:{lx:70,ly:88,la:-30,rx:130,ry:88,ra:30}, weight:[50,50],
+  pose:P({hipY:96,torso:2,head:0,fSh:10,fEl:14,bSh:6,bEl:14,fHip:9,fKnee:7,bHip:-9,bKnee:7}),
+  pts:[
+    {k:'feet',zh:'双脚与肩同宽，脚尖向外撇开约 30°',en:'Feet shoulder-width apart, toes turned out about 30°',ja:'両足は肩幅、つま先は約30°外向き'},
+    {k:'knee',zh:'膝盖微屈、不锁死，全身放松但挺拔',en:'Knees slightly bent, never locked; relaxed yet upright',ja:'膝は軽く曲げて固めず、リラックスしてまっすぐ立つ'},
+    {k:'weight',zh:'重心居中，左右脚各半',en:'Weight centered, half on each foot',ja:'重心は中央、左右均等'},
+    {k:'use',zh:'听讲、开课时的立姿——姿势即尊重',en:'Standing at attention for instruction and class opening — posture is respect',ja:'説明を聞く時・稽古開始時の立ち方。姿勢そのものが礼儀'}]},
+{ id:'S2', cn:'三战立', jp:'三戦立ち', roma:'Sanchin Dachi', en:'Sanchin Dachi (Hourglass Stance)',
+  feet:{lx:80,ly:54,la:15,rx:122,ry:104,ra:-15}, weight:[50,50],
+  pose:P({hipY:92,torso:4,head:0,fHip:18,fKnee:28,bHip:-14,bKnee:24}),
+  pts:[
+    {k:'feet',zh:'一脚在前、脚尖内扣，前脚跟对着后脚尖方向，步幅约一脚长',en:'One foot forward, toes turned in; front heel in line with the rear toes, about one foot-length apart',ja:'片足を前に出し、つま先は内向き。前足のかかとと後足のつま先をそろえ、歩幅は約一足分'},
+    {k:'knee',zh:'双膝弯曲并向内收紧，护住中线',en:'Both knees bent and squeezed inward, guarding the centerline',ja:'両膝を曲げて内側に締め、正中線を守る'},
+    {k:'weight',zh:'重心居中，前后脚各半',en:'Weight centered, half front and half back',ja:'重心は中央、前後均等'},
+    {k:'use',zh:'基本练习的主力站姿：突、受都从这里移动',en:'The workhorse stance for basics — punches and blocks move from here',ja:'基本練習の中心となる立ち方。突きも受けもここから動く'}]},
+{ id:'S3', cn:'双足三战立', jp:'諸足立ち', roma:'Moroashi Dachi', en:'Moroashi Dachi',
+  feet:{lx:80,ly:54,la:0,rx:122,ry:104,ra:0}, weight:[50,50],
+  pose:P({hipY:94,torso:4,head:0,fHip:17,fKnee:25,bHip:-13,bKnee:21}),
+  pts:[
+    {k:'feet',zh:'三战立的变体：前后脚位相同，但双脚脚尖都朝正前',en:'A Sanchin variant: same staggered feet, but both toes point straight forward',ja:'三戦立ちの変形。前後の足位置は同じで、両足ともつま先は正面'},
+    {k:'knee',zh:'双膝弯曲内收，与三战立相同',en:'Knees bent and drawn in, same as Sanchin',ja:'両膝を曲げて内側に締める。三戦立ちと同じ'},
+    {k:'weight',zh:'重心居中，前后脚各半',en:'Weight centered, half front and half back',ja:'重心は中央、前後均等'},
+    {k:'use',zh:'基本练习用，脚尖朝前更便于向前发力',en:'Used in basics; toes forward make driving straight ahead easier',ja:'基本練習用。つま先が正面なので前への力が出しやすい'}]},
+{ id:'S4', cn:'平行立', jp:'平行立ち', roma:'Heiko Dachi', en:'Heiko Dachi (Parallel Stance)',
+  feet:{lx:72,ly:88,la:0,rx:128,ry:88,ra:0}, weight:[50,50],
+  pose:P({hipY:94,torso:3,head:0,fHip:12,fKnee:14,bHip:-12,bKnee:14}),
+  pts:[
+    {k:'feet',zh:'双脚平行、与肩同宽，脚尖朝正前',en:'Feet parallel, shoulder-width apart, toes straight forward',ja:'両足は平行で肩幅、つま先は正面'},
+    {k:'knee',zh:'膝盖微屈，随时能提膝起腿',en:'Knees slightly bent, ready to chamber a kick instantly',ja:'膝は軽く曲げ、いつでも膝を上げて蹴れるように'},
+    {k:'weight',zh:'重心居中，左右脚各半',en:'Weight centered, half on each foot',ja:'重心は中央、左右均等'},
+    {k:'use',zh:'踢技的起始立：提膝、起腿都从这里开始',en:'The starting stance for kicks — every chamber begins here',ja:'蹴り技の出発点。膝上げも蹴りもここから始まる'}]},
+{ id:'S5', cn:'骑马立', jp:'騎馬立ち', roma:'Kiba Dachi', en:'Kiba Dachi (Horse Stance)',
+  feet:{lx:46,ly:88,la:0,rx:154,ry:88,ra:0}, weight:[50,50],
+  pose:P({hipY:86,torso:3,head:0,fSh:24,fEl:96,bSh:16,bEl:96,fHip:32,fKnee:48,bHip:-32,bKnee:48}),
+  pts:[
+    {k:'feet',zh:'双脚大幅打开（约两肩宽），脚尖朝正前',en:'Feet wide apart (about two shoulder-widths), toes straight forward',ja:'両足を大きく開き（肩幅の約2倍）、つま先は正面'},
+    {k:'knee',zh:'双膝深屈并向外撑开，对准脚尖方向，髋部下沉',en:'Knees deeply bent and pressed outward over the toes, hips sunk low',ja:'両膝を深く曲げて外へ開き、つま先の方向に合わせ、腰を落とす'},
+    {k:'weight',zh:'重心居中，左右脚各半',en:'Weight centered, half on each foot',ja:'重心は中央、左右均等'},
+    {k:'use',zh:'练腿力与下盘，也用于侧面技术',en:'Builds leg strength and a rooted base; also used for side techniques',ja:'脚力と下半身の安定を鍛える。側面の技にも使う'}]},
+{ id:'S6', cn:'四股立', jp:'四股立ち', roma:'Shiko Dachi', en:'Shiko Dachi (Sumo Stance)',
+  feet:{lx:46,ly:88,la:-45,rx:154,ry:88,ra:45}, weight:[50,50],
+  pose:P({hipY:84,torso:3,head:0,fSh:24,fEl:96,bSh:16,bEl:96,fHip:34,fKnee:52,bHip:-34,bKnee:52}),
+  pts:[
+    {k:'feet',zh:'骑马立的变体：脚距同样宽，但脚尖向外撇开约 45°',en:'A Kiba variant: same wide base, but toes turned out about 45°',ja:'騎馬立ちの変形。足幅は同じで、つま先は約45°外向き'},
+    {k:'knee',zh:'双膝深屈外撑，膝盖对准脚尖，髋部下沉',en:'Knees deeply bent and pressed out over the toes, hips sunk low',ja:'両膝を深く曲げて外へ開き、膝をつま先に合わせ、腰を落とす'},
+    {k:'weight',zh:'重心居中，左右脚各半',en:'Weight centered, half on each foot',ja:'重心は中央、左右均等'},
+    {k:'use',zh:'比骑马立更稳，抗推、抗扫的下盘',en:'Even more stable than Kiba — a base that resists pushes and sweeps',ja:'騎馬立ちより安定し、押されても足払いにも強い下半身'}]},
+{ id:'S7', cn:'前屈立', jp:'前屈立ち', roma:'Zenkutsu Dachi', en:'Zenkutsu Dachi (Front Stance)',
+  feet:{lx:82,ly:40,la:0,rx:122,ry:114,ra:45}, weight:[70,30],
+  pose:P({hipY:72,hipX:8,torso:8,head:0,fHip:52,fKnee:68,bHip:-40,bKnee:0}),
+  pts:[
+    {k:'feet',zh:'前脚脚尖朝正前，后脚外撇约 45°、脚跟踩实地面',en:'Front toes straight forward; rear foot turned out about 45°, heel planted',ja:'前足のつま先は正面、後足は約45°外向きでかかとを床につける'},
+    {k:'knee',zh:'前腿深屈、膝盖对准脚尖；后腿伸直蹬地',en:'Front leg deeply bent, knee over the toes; rear leg straight, driving into the floor',ja:'前脚は深く曲げて膝をつま先に合わせ、後脚はまっすぐ伸ばして床を蹴る'},
+    {k:'weight',zh:'约 70% 重心压在前脚，30% 在后脚',en:'About 70% of the weight on the front foot, 30% on the back',ja:'体重の約70%を前足に、30%を後足に'},
+    {k:'use',zh:'向前突击的主力站姿：前进突、基本技都靠它送力',en:'The driving stance for advancing attacks — stepping punches get their power here',ja:'前進して攻める主力の立ち方。追い突きなど基本技の力の源'}]},
+];
+let dojoStance=null;
+function stanceName(st){ return LANG==='zh'?st.cn:(LANG==='ja'?st.jp:st.en); }
+function stanceSVG(st){
+  const S=STR[LANG]||STR.zh, f=st.feet;
+  const foot=(x,y,a,front)=>`<g transform="translate(${x},${y}) rotate(${a})"><rect x="-10" y="-27" width="20" height="54" rx="10" fill="#2a3044" stroke="${front?'#e63946':'#f2b134'}" stroke-width="2.5"/><circle cx="0" cy="17" r="3.5" fill="${front?'#e63946':'#f2b134'}"/><path d="M0,-27 L0,-14" stroke="${front?'#e63946':'#f2b134'}" stroke-width="2.5"/></g>`;
+  const frontLeft=f.ly<=f.ry;
+  return `<svg viewBox="0 0 200 152" role="img" aria-label="${st.roma}">`
+    +`<line x1="100" y1="140" x2="100" y2="16" stroke="#2a3044" stroke-width="1.5" stroke-dasharray="4 4"/>`
+    +`<path d="M100,6 L93,18 L107,18 Z" fill="#f2b134"/>`
+    +`<text x="100" y="150" text-anchor="middle" font-size="10" fill="#9aa3b8">${S.stanceFront}</text>`
+    +foot(f.lx,f.ly,f.la,frontLeft)+foot(f.rx,f.ry,f.ra,!frontLeft)+`</svg>`;
+}
+function renderStanceList(){
+  const S=STR[LANG]||STR.zh;
+  const head=document.getElementById('stanceHead'); if(head) head.textContent=S.stanceHead;
+  const soon=document.getElementById('stanceSoon'); if(soon) soon.textContent=S.stanceSoon;
+  const el=document.getElementById('stancelist'); if(!el) return;
+  el.innerHTML='';
+  for(const st of STANCES){
+    const d=document.createElement('div');
+    d.className='stanceitem'+(st===dojoStance?' active':'');
+    d.innerHTML=`<div class="cn">${st.id} · ${stanceName(st)}</div><div class="jpen"><span class="jp">${st.jp}</span> · <span class="roma">${st.roma}</span></div>`;
+    d.onclick=()=>{ dojoStance=st; stopReplay(); demoFighter.trail=[]; renderTechList(); renderStanceList(); renderDetail(); };
+    el.appendChild(d);
+  }
+}
+function renderStanceDetail(){
+  const st=dojoStance; if(!st) return;
+  const S=STR[LANG]||STR.zh;
+  document.getElementById('detail').style.display='none';
+  const box=document.getElementById('stanceDetail');
+  box.style.display='flex';
+  const rows=st.pts.map(p=>`<div class="strow"><label>${S.stanceLbl[p.k]}</label><div>${p[LANG]||p.zh}</div></div>`).join('');
+  box.innerHTML=`<div class="dhead"><div class="cn">${st.id} · ${stanceName(st)}</div><div class="jp"><span class="jp">${st.jp}</span> · ${st.roma}</div></div>`
+    +`<div class="stsvg">${stanceSVG(st)}<div class="stcap">${S.stanceTop}</div></div>`
+    +`<div class="stwbar"><div class="wf" style="width:${st.weight[0]}%">${S.stanceWF} ${st.weight[0]}%</div><div class="wb" style="width:${st.weight[1]}%">${S.stanceWB} ${st.weight[1]}%</div></div>`
+    +rows;
+}
+
 // 教学演示:循环当前步骤的动作片段(前一关键帧→当前关键帧 + 停顿)
 function dojoPose(t){
   const fr=dojoTech.frames;
@@ -1665,7 +1800,8 @@ function frame(now){
 
   if(mode==='dojo'){
     let pose;
-    if(replaySlow!==1){ // v0.29: 回放时按回放速度播完整关键帧序列
+    if(dojoStance){ pose=dojoStance.pose; fadeTrail(demoFighter); } // v0.34: 站姿库选中时舞台静止展示该站姿
+    else if(replaySlow!==1){ // v0.29: 回放时按回放速度播完整关键帧序列
       replayT+=dt*replaySlow;
       pose=dojoReplayPose(replayT);
     } else {
@@ -1674,7 +1810,7 @@ function frame(now){
     }
     demoFighter.x=W/2; demoFighter.facing=1;
     const dinfo=drawFighter(ctx,demoFighter,pose,{time:t});
-    if(dojoTech.trail)pushTrail(demoFighter,dinfo); else fadeTrail(demoFighter);
+    if(!dojoStance&&dojoTech.trail)pushTrail(demoFighter,dinfo); else fadeTrail(demoFighter);
     drawTrail(demoFighter);
     // 当前步骤标注
     ctx.save(); ctx.textAlign='center';
@@ -1682,9 +1818,15 @@ function frame(now){
     ctx.shadowColor='rgba(255,255,255,.85)'; ctx.shadowBlur=6;
     const s=dojoTech.steps[dojoStep];
     const RS=STR[LANG]||STR.zh;
-    ctx.fillText(replaySlow!==1?RS.replayLabel:`STEP ${dojoStep+1} · ${stepTitle(dojoTech,dojoStep)}`,W/2,42);
-    ctx.font='500 14px "Noto Serif JP",serif'; ctx.fillStyle='#6b5f4c';
-    ctx.fillText(`${dojoTech.jp} — ${techName(dojoTech)} (${dojoTech.roma})`,W/2,66);
+    if(dojoStance){ // v0.34: 站姿标注
+      ctx.fillText(`${dojoStance.id} · ${stanceName(dojoStance)}`,W/2,42);
+      ctx.font='500 14px "Noto Serif JP",serif'; ctx.fillStyle='#6b5f4c';
+      ctx.fillText(`${dojoStance.jp} — ${dojoStance.roma}`,W/2,66);
+    } else {
+      ctx.fillText(replaySlow!==1?RS.replayLabel:`STEP ${dojoStep+1} · ${stepTitle(dojoTech,dojoStep)}`,W/2,42);
+      ctx.font='500 14px "Noto Serif JP",serif'; ctx.fillStyle='#6b5f4c';
+      ctx.fillText(`${dojoTech.jp} — ${techName(dojoTech)} (${dojoTech.roma})`,W/2,66);
+    }
     ctx.restore();
     if(replaySlow!==1){ // v0.29: 回放速度角标
       ctx.save(); ctx.textAlign='right';
