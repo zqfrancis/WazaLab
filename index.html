@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.34">
+<meta name="wazalab-version" content="0.35">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.34</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.35</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -676,9 +676,9 @@ zh:{
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
-  stanceHead:'站姿库 · STANCES', stanceSoon:'S8–S14 明日补齐（鹤足立 … 组手立）', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
+  stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.34 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.35 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -712,9 +712,9 @@ en:{
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
-  stanceHead:'Stance Library · 立ち方', stanceSoon:'S8–S14 coming tomorrow (Tsuruashi … Kumite)', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
+  stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.34 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.35 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -748,9 +748,9 @@ ja:{
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
-  stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S8–S14 は明日追加（鶴足立ち … 組手立ち）', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
+  stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.34 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.35 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -1449,7 +1449,7 @@ function renderDetail(){
     `<div class="stat"><label>${LBL[k]}</label><div class="bar"><i style="width:${v*20}%"></i></div><span>${v}/5</span></div>`).join('');
   if(dojoStep===dojoTech.steps.length-1) markLearned(dojoTech.id); // v0.31: 看完最后一步=已学
 }
-/* ================= 站姿库 v0.34 (S1–S7;S8–S14 明日补齐) =================
+/* ================= 站姿库 v0.34/v0.35 (S1–S14 全部补齐) =================
    要点按训练手册提炼,俯视脚位图为原创程序化 SVG(非书页扫描)。
    feet: 俯视图坐标(正面朝上),l/r = 左/右脚中心,la/ra = 脚尖转角(度,正=顺时针外/内撇见各条);
    weight: [前脚%, 后脚%]; pose: 舞台侧视静态姿势 P()。 */
@@ -1510,18 +1510,81 @@ const STANCES=[
     {k:'knee',zh:'前腿深屈、膝盖对准脚尖；后腿伸直蹬地',en:'Front leg deeply bent, knee over the toes; rear leg straight, driving into the floor',ja:'前脚は深く曲げて膝をつま先に合わせ、後脚はまっすぐ伸ばして床を蹴る'},
     {k:'weight',zh:'约 70% 重心压在前脚，30% 在后脚',en:'About 70% of the weight on the front foot, 30% on the back',ja:'体重の約70%を前足に、30%を後足に'},
     {k:'use',zh:'向前突击的主力站姿：前进突、基本技都靠它送力',en:'The driving stance for advancing attacks — stepping punches get their power here',ja:'前進して攻める主力の立ち方。追い突きなど基本技の力の源'}]},
+{ id:'S8', cn:'鹤足立', jp:'鶴足立ち', roma:'Tsuruashi Dachi', en:'Tsuruashi Dachi (Crane Stance)', lifted:'l',
+  feet:{lx:82,ly:46,la:-20,rx:118,ry:96,ra:30}, weight:[0,100],
+  pose:P({hipY:98,torso:4,head:0,fSh:92,fEl:72,bSh:70,bEl:92,fHip:78,fKnee:108,fSwing:22,bHip:-4,bKnee:8}),
+  pts:[
+    {k:'feet',zh:'单腿站立，另一腿提膝收起、脚尖朝下（俯视图虚线=离地的脚）',en:'Stand on one leg; the other knee is chambered up with toes pointing down (dashed foot = off the floor)',ja:'片足で立ち、もう一方は膝を上げてつま先を下に向ける（破線=床から離れた足）'},
+    {k:'knee',zh:'支撑腿微屈站稳，提膝腿大腿抬平、小腿折叠贴紧',en:'Supporting knee slightly bent and rooted; raised thigh level, shin folded tight',ja:'支持脚の膝は軽く曲げて安定させ、上げた脚は太もも水平・すねを折りたたむ'},
+    {k:'weight',zh:'100% 重心在支撑脚，提膝脚不承重',en:'100% of the weight on the supporting foot; the raised foot bears none',ja:'体重は100%支持脚に。上げた足には体重をかけない'},
+    {k:'use',zh:'横踢等踢技的预备式：提膝到位就能直接出腿',en:'The chamber for side kicks and more — knee up means the kick can fire instantly',ja:'横蹴りなどの予備動作。膝が上がればすぐ蹴り出せる'}]},
+{ id:'S9', cn:'后屈立', jp:'後屈立ち', roma:'Kokutsu Dachi', en:'Kokutsu Dachi (Back Stance)',
+  feet:{lx:84,ly:42,la:0,rx:124,ry:108,ra:45}, weight:[30,70],
+  pose:P({hipY:80,hipX:-10,torso:6,head:0,fHip:38,fKnee:40,bHip:-38,bKnee:58}),
+  pts:[
+    {k:'feet',zh:'前脚脚尖朝正前，后脚外撇约 45°，双脚在一条线上',en:'Front toes straight forward, rear foot turned out about 45°, feet roughly in line',ja:'前足のつま先は正面、後足は約45°外向き。両足はほぼ一直線'},
+    {k:'knee',zh:'后腿深屈承重，前腿轻弯；上身半身（Hanmi）侧对对手',en:'Rear leg deeply bent under the load, front leg lightly bent; torso in half-facing hanmi',ja:'後脚を深く曲げて体重を受け、前脚は軽く曲げる。上体は半身で相手に向ける'},
+    {k:'weight',zh:'约 70% 重心在后脚，30% 在前脚',en:'About 70% of the weight on the rear foot, 30% on the front',ja:'体重の約70%を後足に、30%を前足に'},
+    {k:'use',zh:'防守反击站姿：重心靠后随时能退、前脚随时能踢',en:'A defensive counter stance: weight back to retreat, front foot free to kick',ja:'守りから反撃する立ち方。重心は後ろで下がりやすく、前足はいつでも蹴れる'}]},
+{ id:'S10', cn:'猫足立', jp:'猫足立ち', roma:'Nekoashi Dachi', en:'Nekoashi Dachi (Cat Stance)', heelUp:'l',
+  feet:{lx:88,ly:58,la:0,rx:116,ry:102,ra:45}, weight:[10,90],
+  pose:P({hipY:86,hipX:-14,torso:6,head:0,fHip:30,fKnee:46,bHip:-28,bKnee:50}),
+  pts:[
+    {k:'feet',zh:'后屈立的变体：双脚距离约一脚长，前脚只用脚尖点地、脚跟抬起',en:'A Kokutsu variant: feet about one foot-length apart, front foot touching with toes only, heel raised',ja:'後屈立ちの変形。両足の間隔は約一足分、前足はつま先だけ床につけ、かかとを上げる'},
+    {k:'knee',zh:'后腿深屈承重，前膝微屈内收，像猫一样轻',en:'Rear leg deeply bent under the load; front knee softly bent and drawn in, light as a cat',ja:'後脚を深く曲げて体重を受け、前膝は軽く曲げて内側へ。猫のように軽く'},
+    {k:'weight',zh:'约 90% 重心在后脚，前脚只占 10%',en:'About 90% of the weight on the rear foot, only 10% on the front',ja:'体重の約90%を後足に、前足は10%だけ'},
+    {k:'use',zh:'前脚几乎不承重，随时能提膝踢出或快速移动',en:'The front foot is nearly weightless — free to snap a kick or move instantly',ja:'前足はほぼ無重力。いつでも膝を上げて蹴るか、素早く動ける'}]},
+{ id:'S11', cn:'闭足立', jp:'閉足立ち', roma:'Heisoku Dachi', en:'Heisoku Dachi (Closed-Feet Stance)',
+  feet:{lx:90,ly:88,la:0,rx:110,ry:88,ra:0}, weight:[50,50],
+  pose:P({hipY:98,torso:2,head:0,fSh:8,fEl:10,bSh:6,bEl:10,fHip:6,fKnee:4,bHip:-6,bKnee:4}),
+  pts:[
+    {k:'feet',zh:'双脚并拢、脚尖朝正前，脚跟脚尖都贴在一起',en:'Feet together, toes straight forward, heels and toes touching',ja:'両足をそろえ、つま先は正面。かかともつま先もくっつける'},
+    {k:'knee',zh:'膝盖伸直但不锁死，站得挺拔安静',en:'Knees straight but not locked; stand tall and still',ja:'膝は伸ばすが固めず、まっすぐ静かに立つ'},
+    {k:'weight',zh:'重心居中，左右脚各半',en:'Weight centered, half on each foot',ja:'重心は中央、左右均等'},
+    {k:'use',zh:'结立的变体，礼仪与型（kata）起势常用',en:'A Musubi variant used in etiquette and kata openings',ja:'結び立ちの変形。礼儀や型の構えでよく使う'}]},
+{ id:'S12', cn:'结立', jp:'結び立ち', roma:'Musubi Dachi', en:'Musubi Dachi (Attention Stance)',
+  feet:{lx:90,ly:88,la:-45,rx:110,ry:88,ra:45}, weight:[50,50],
+  pose:P({hipY:98,torso:2,head:0,fSh:8,fEl:10,bSh:6,bEl:10,fHip:6,fKnee:4,bHip:-6,bKnee:4}),
+  pts:[
+    {k:'feet',zh:'脚跟并拢贴紧，脚尖向外撇开约 45°（立正姿势）',en:'Heels together, toes turned out about 45° — the attention stance',ja:'かかとをくっつけ、つま先は約45°外向き（気をつけの姿勢）'},
+    {k:'knee',zh:'膝盖伸直但不锁死，臀部与腰腹收紧',en:'Knees straight but not locked; glutes and core gently engaged',ja:'膝は伸ばすが固めず、臀部と体幹を軽く締める'},
+    {k:'weight',zh:'重心居中，左右脚各半',en:'Weight centered, half on each foot',ja:'重心は中央、左右均等'},
+    {k:'use',zh:'行礼的立姿：立礼、开课结课都从结立开始',en:'The bowing stance: standing bows and class opening/closing start here',ja:'礼の立ち方。立礼も稽古の開始・終了もここから始まる'}]},
+{ id:'S13', cn:'挂足立', jp:'掛け足立ち', roma:'Kakeashi Dachi', en:'Kakeashi Dachi (Hooked-Foot Stance)',
+  feet:{lx:122,ly:52,la:15,rx:84,ry:104,ra:-15}, weight:[50,50],
+  pose:P({hipY:88,torso:10,head:0,fHip:18,fKnee:34,fSwing:20,bHip:-6,bKnee:28}),
+  pts:[
+    {k:'feet',zh:'双腿交叉：一脚交叉跨到另一脚前方，脚尖内扣（俯视图左右脚已交叉）',en:'Legs crossed: one foot steps across in front of the other, toes turned in (feet are crossed in the top view)',ja:'両脚を交差させる。片足をもう一方の前に交差させ、つま先は内向き（上面図でも左右が交差）'},
+    {k:'knee',zh:'双膝弯曲并贴紧相靠，上身半身护住中线',en:'Both knees bent and pressed together, torso half-facing to guard the centerline',ja:'両膝を曲げてくっつけ、上体は半身で正中線を守る'},
+    {k:'weight',zh:'重心居中，前后脚各半，随时能转身',en:'Weight centered, half and half, ready to pivot either way',ja:'重心は中央、前後均等。いつでも方向転換できる'},
+    {k:'use',zh:'转身与移动的过渡站姿，也叫 Kake Dachi',en:'A transitional stance for turning and stepping; also called Kake Dachi',ja:'方向転換や移動の移行の立ち方。掛け立ちとも呼ばれる'}]},
+{ id:'S14', cn:'组手立', jp:'組手立ち', roma:'Kumite Dachi', en:'Kumite Dachi (Fighting Stance)',
+  feet:{lx:84,ly:46,la:-10,rx:122,ry:108,ra:35}, weight:[50,50],
+  pose:P({hipY:90,torso:12,head:0,fSh:122,fEl:88,bSh:100,bEl:96,fHip:30,fKnee:34,bHip:-34,bKnee:36}),
+  pts:[
+    {k:'feet',zh:'前后脚拉开约一肩半，前脚尖微内扣，后脚外撇、脚跟微微离地',en:'Feet staggered about 1.5 shoulder-widths; front toes slightly in, rear foot turned out with heel lightly raised',ja:'前後の足は肩幅の約1.5倍。前足のつま先は少し内向き、後足は外向きでかかとを軽く浮かせる'},
+    {k:'knee',zh:'双膝弯曲保持弹性，身体半身、双手护头，像弹簧一样随时弹动',en:'Both knees bent and springy, body half-facing, hands guarding the head — bounce like a spring',ja:'両膝を曲げて弾力を保ち、半身で両手は頭を守る。バネのようにいつでも動ける'},
+    {k:'weight',zh:'重心居中，前后脚各半，前后移动都不迟',en:'Weight centered, half and half, so you can move either way without delay',ja:'重心は中央、前後均等。前にも後ろにも遅れず動ける'},
+    {k:'use',zh:'实战式：组手（kumite）对打的默认站姿',en:'The fighting stance: the default base for kumite sparring',ja:'実戦の構え。組手の基本となる立ち方'}]},
 ];
 let dojoStance=null;
 function stanceName(st){ return LANG==='zh'?st.cn:(LANG==='ja'?st.jp:st.en); }
 function stanceSVG(st){
   const S=STR[LANG]||STR.zh, f=st.feet;
-  const foot=(x,y,a,front)=>`<g transform="translate(${x},${y}) rotate(${a})"><rect x="-10" y="-27" width="20" height="54" rx="10" fill="#2a3044" stroke="${front?'#e63946':'#f2b134'}" stroke-width="2.5"/><circle cx="0" cy="17" r="3.5" fill="${front?'#e63946':'#f2b134'}"/><path d="M0,-27 L0,-14" stroke="${front?'#e63946':'#f2b134'}" stroke-width="2.5"/></g>`;
+  const foot=(x,y,a,front,side)=>{
+    const c=front?'#e63946':'#f2b134', lifted=st.lifted===side, heelUp=st.heelUp===side;
+    const dash=lifted?' stroke-dasharray="5 4"':'', op=lifted?' opacity="0.45"':'';
+    const body=heelUp
+      ? `<rect x="-10" y="-27" width="20" height="34" rx="10" fill="#2a3044" stroke="${c}" stroke-width="2.5"/><circle cx="0" cy="17" r="3.5" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="2 2"/>`
+      : `<rect x="-10" y="-27" width="20" height="54" rx="10" fill="#2a3044" stroke="${c}" stroke-width="2.5"${dash}/><circle cx="0" cy="17" r="3.5" fill="${c}"/>`;
+    return `<g transform="translate(${x},${y}) rotate(${a})"${op}>${body}<path d="M0,-27 L0,-14" stroke="${c}" stroke-width="2.5"/></g>`;
+  };
   const frontLeft=f.ly<=f.ry;
   return `<svg viewBox="0 0 200 152" role="img" aria-label="${st.roma}">`
     +`<line x1="100" y1="140" x2="100" y2="16" stroke="#2a3044" stroke-width="1.5" stroke-dasharray="4 4"/>`
     +`<path d="M100,6 L93,18 L107,18 Z" fill="#f2b134"/>`
     +`<text x="100" y="150" text-anchor="middle" font-size="10" fill="#9aa3b8">${S.stanceFront}</text>`
-    +foot(f.lx,f.ly,f.la,frontLeft)+foot(f.rx,f.ry,f.ra,!frontLeft)+`</svg>`;
+    +foot(f.lx,f.ly,f.la,frontLeft,'l')+foot(f.rx,f.ry,f.ra,!frontLeft,'r')+`</svg>`;
 }
 function renderStanceList(){
   const S=STR[LANG]||STR.zh;
@@ -1546,7 +1609,7 @@ function renderStanceDetail(){
   const rows=st.pts.map(p=>`<div class="strow"><label>${S.stanceLbl[p.k]}</label><div>${p[LANG]||p.zh}</div></div>`).join('');
   box.innerHTML=`<div class="dhead"><div class="cn">${st.id} · ${stanceName(st)}</div><div class="jp"><span class="jp">${st.jp}</span> · ${st.roma}</div></div>`
     +`<div class="stsvg">${stanceSVG(st)}<div class="stcap">${S.stanceTop}</div></div>`
-    +`<div class="stwbar"><div class="wf" style="width:${st.weight[0]}%">${S.stanceWF} ${st.weight[0]}%</div><div class="wb" style="width:${st.weight[1]}%">${S.stanceWB} ${st.weight[1]}%</div></div>`
+    +`<div class="stwbar">${st.weight[0]?`<div class="wf" style="width:${st.weight[0]}%">${S.stanceWF} ${st.weight[0]}%</div>`:''}${st.weight[1]?`<div class="wb" style="width:${st.weight[1]}%">${S.stanceWB} ${st.weight[1]}%</div>`:''}</div>`
     +rows;
 }
 
