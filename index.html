@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.35">
+<meta name="wazalab-version" content="0.36">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.35</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.36</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -678,7 +678,7 @@ zh:{
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
   stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.35 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.36 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -714,7 +714,7 @@ en:{
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
   stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.35 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.36 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -750,7 +750,7 @@ ja:{
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
   stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.35 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.36 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -1449,7 +1449,7 @@ function renderDetail(){
     `<div class="stat"><label>${LBL[k]}</label><div class="bar"><i style="width:${v*20}%"></i></div><span>${v}/5</span></div>`).join('');
   if(dojoStep===dojoTech.steps.length-1) markLearned(dojoTech.id); // v0.31: 看完最后一步=已学
 }
-/* ================= 站姿库 v0.34/v0.35 (S1–S14 全部补齐) =================
+/* ================= 站姿库 v0.34/v0.35/v0.36 (S1–S14 全部补齐) =================
    要点按训练手册提炼,俯视脚位图为原创程序化 SVG(非书页扫描)。
    feet: 俯视图坐标(正面朝上),l/r = 左/右脚中心,la/ra = 脚尖转角(度,正=顺时针外/内撇见各条);
    weight: [前脚%, 后脚%]; pose: 舞台侧视静态姿势 P()。 */
@@ -1512,7 +1512,7 @@ const STANCES=[
     {k:'use',zh:'向前突击的主力站姿：前进突、基本技都靠它送力',en:'The driving stance for advancing attacks — stepping punches get their power here',ja:'前進して攻める主力の立ち方。追い突きなど基本技の力の源'}]},
 { id:'S8', cn:'鹤足立', jp:'鶴足立ち', roma:'Tsuruashi Dachi', en:'Tsuruashi Dachi (Crane Stance)', lifted:'l',
   feet:{lx:82,ly:46,la:-20,rx:118,ry:96,ra:30}, weight:[0,100],
-  pose:P({hipY:98,torso:4,head:0,fSh:92,fEl:72,bSh:70,bEl:92,fHip:78,fKnee:108,fSwing:22,bHip:-4,bKnee:8}),
+  pose:P({hipY:98,torso:4,head:0,fSh:92,fEl:72,bSh:70,bEl:92,fHip:78,fKnee:108,fSwing:0.35,bHip:-4,bKnee:8}),
   pts:[
     {k:'feet',zh:'单腿站立，另一腿提膝收起、脚尖朝下（俯视图虚线=离地的脚）',en:'Stand on one leg; the other knee is chambered up with toes pointing down (dashed foot = off the floor)',ja:'片足で立ち、もう一方は膝を上げてつま先を下に向ける（破線=床から離れた足）'},
     {k:'knee',zh:'支撑腿微屈站稳，提膝腿大腿抬平、小腿折叠贴紧',en:'Supporting knee slightly bent and rooted; raised thigh level, shin folded tight',ja:'支持脚の膝は軽く曲げて安定させ、上げた脚は太もも水平・すねを折りたたむ'},
@@ -1552,7 +1552,7 @@ const STANCES=[
     {k:'use',zh:'行礼的立姿：立礼、开课结课都从结立开始',en:'The bowing stance: standing bows and class opening/closing start here',ja:'礼の立ち方。立礼も稽古の開始・終了もここから始まる'}]},
 { id:'S13', cn:'挂足立', jp:'掛け足立ち', roma:'Kakeashi Dachi', en:'Kakeashi Dachi (Hooked-Foot Stance)',
   feet:{lx:122,ly:52,la:15,rx:84,ry:104,ra:-15}, weight:[50,50],
-  pose:P({hipY:88,torso:10,head:0,fHip:18,fKnee:34,fSwing:20,bHip:-6,bKnee:28}),
+  pose:P({hipY:88,torso:10,head:0,fHip:18,fKnee:34,fSwing:0.3,bHip:-6,bKnee:28}),
   pts:[
     {k:'feet',zh:'双腿交叉：一脚交叉跨到另一脚前方，脚尖内扣（俯视图左右脚已交叉）',en:'Legs crossed: one foot steps across in front of the other, toes turned in (feet are crossed in the top view)',ja:'両脚を交差させる。片足をもう一方の前に交差させ、つま先は内向き（上面図でも左右が交差）'},
     {k:'knee',zh:'双膝弯曲并贴紧相靠，上身半身护住中线',en:'Both knees bent and pressed together, torso half-facing to guard the centerline',ja:'両膝を曲げてくっつけ、上体は半身で正中線を守る'},
