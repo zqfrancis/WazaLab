@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.36">
+<meta name="wazalab-version" content="0.37">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -161,7 +161,7 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
     box-shadow:0 4px 14px rgba(0,0,0,.55);pointer-events:none;
   }
   #joystick.active #joyknob{background:radial-gradient(circle at 35% 30%, #ff8a90, var(--red));}
-  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1 1 auto;min-width:0;}
+  .actions{display:grid;grid-template-columns:repeat(4,1fr); /* v0.37: 7 个按钮两行 */gap:8px;flex:1 1 auto;min-width:0;}
   .actions .tbtn{width:100%;height:60px;border-radius:14px;flex-direction:column;}
   .tbtn{
     width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.36</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.37</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -395,6 +395,7 @@ body[data-mode="demo"] #demoHint{display:block;}
       <span><b>高段回旋踢</b> <kbd>L</kbd></span>
       <span><b>下段扫踢</b> <kbd>U</kbd></span>
       <span><b>逆突</b> <kbd>I</kbd></span>
+      <span><b>正拳中段突</b> <kbd>O</kbd></span>
     </div>
 
     <div id="touchpad">
@@ -407,6 +408,7 @@ body[data-mode="demo"] #demoHint{display:block;}
         <button class="tbtn atk" data-k="jodan"><span class="tlbl">高段踢</span><small>L</small></button>
         <button class="tbtn atk" data-k="gedan"><span class="tlbl">下段踢</span><small>U</small></button>
         <button class="tbtn atk" data-k="zuki"><span class="tlbl">逆突</span><small>I</small></button>
+        <button class="tbtn atk" data-k="seiken"><span class="tlbl">中段突</span><small>O</small></button>
       </div>
     </div>
   </div>
@@ -623,6 +625,33 @@ const TECHNIQUES=[
   atk:{zone:'mid',damage:12,range:108,win:[2,0.20,1.0]},
 },
 {
+  id:'seiken', cn:'正拳中段突', jp:'正拳中段突き', roma:'Seiken Chudan Zuki',
+  stats:{速度:5,距离:2,威力:2},
+  vocab:[
+    {t:'Seiken / fore-fist',c:'正拳 · 正拳（食指中指拳面）'},
+    {t:'Chudan / middle level',c:'中段 · 躯干高度'},
+    {t:'Mune / chest',c:'胸 · 胸口'},
+    {t:'Mizoochi / solar plexus',c:'水月 · 心窝'},
+    {t:'Hikite / pulling hand',c:'引手 · 收手回腰'},
+  ],
+  apply:{zh:'直线打向对手胸口（Mune）或心窝（Mizoochi）。这是基本技（Kihon）的根：先把「向下打胸、不平肩」练准，逆突和一切突き才有准星。'},
+  steps:[
+    {jp:'構え',cn:'构え',desc:'标准组手构え，双拳护住面部与胸口，重心沉稳、肩膀放松。'},
+    {img:'assets/seiken-1.svg',jp:'引手',cn:'引手·蓄势',desc:'出拳手先收至肋侧蓄势（拳贴肋、腕放平，不要翻腕、不要垂得太低），另一手同步作引手猛收回腰间。肩与髋开始拧转，力量自地面经后腿、髋部向上传导。'},
+    {img:'assets/seiken-2.svg',jp:'突き',cn:'突き·向下打胸',desc:'拳沿直线打出，但落点在胸口/心窝——忌与肩同高平打，要微微向下打进胸膛。用正拳（食指中指拳面）击打，腕关节锁死与前臂成一直线；命中瞬间髋部拧转到位、全身收紧（极め）。'},
+    {img:'assets/seiken-3.svg',jp:'残心',cn:'残心·收势',desc:'拳原路收回护住胸口，恢复构え与戒备——打完不收，就是把中段送给对手。'},
+  ],
+  tips:['准星在胸口/心窝，不在肩高——平肩直打是这一技最常见的错误。','引手与出拳同步：收回的手越猛，打出的拳越重。','不要耸肩或探身去够距离；够不到就先移动步法。','游戏里按 O（或「中段突」按钮）：比逆突快、威力小，适合抢先手与连打。'],
+  frames:[
+    {dur:0.30,ease:'io',pose:KAMAE},
+    {dur:0.14,ease:'io',pose:P({hipX:6,torso:12,head:3,fSh:68,fEl:108,bSh:42,bEl:30,fHip:24,fKnee:18,fAnk:80,bHip:-22,bKnee:22,bAnk:80})},
+    {dur:0.10,ease:'out',pose:P({hipX:13,torso:15,head:3,fSh:80,fEl:4,bSh:40,bEl:28,fHip:26,fKnee:20,fAnk:80,bHip:-20,bKnee:24,bAnk:80})},
+    {dur:0.14,ease:'linear',pose:P({hipX:13,torso:15,head:3,fSh:80,fEl:4,bSh:40,bEl:28,fHip:26,fKnee:20,fAnk:80,bHip:-20,bKnee:24,bAnk:80})},
+    {dur:0.30,ease:'io',pose:KAMAE},
+  ],
+  atk:{zone:'mid',damage:9,range:100,win:[2,0.20,1.0]},
+},
+{
   id:'uke', cn:'格挡', jp:'上段受け', roma:'Jodan Uke',
   stats:{速度:4,距离:1,威力:1},
   vocab:[
@@ -671,14 +700,14 @@ zh:{
     +'<span><b>绕后</b> 绕到身后逼其转身</span>'
     +'<span><b>前踢</b> <kbd>J</kbd></span><span><b>中段回旋踢</b> <kbd>K</kbd></span>'
     +'<span><b>高段回旋踢</b> <kbd>L</kbd></span><span><b>下段扫踢</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突</b> <kbd>I</kbd></span>',
-  touch:{block:['防','防御'],mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突'},
+    +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span>',
+  touch:{block:['防','防御'],mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突'},
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
   stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.36 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.37 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -707,14 +736,14 @@ en:{
     +'<span><b>Circle</b> get behind to force a turn</span>'
     +'<span><b>Front kick</b> <kbd>J</kbd></span><span><b>Mid roundhouse</b> <kbd>K</kbd></span>'
     +'<span><b>High roundhouse</b> <kbd>L</kbd></span><span><b>Low kick</b> <kbd>U</kbd></span>'
-    +'<span><b>Reverse punch</b> <kbd>I</kbd></span>',
-  touch:{block:['Block','hold'],mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch'},
+    +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span>',
+  touch:{block:['Block','hold'],mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan'},
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
   stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.36 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.37 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -743,14 +772,14 @@ ja:{
     +'<span><b>回り込み</b> 背後に回って相手を振り向かせる</span>'
     +'<span><b>前蹴り</b> <kbd>J</kbd></span><span><b>中段回し蹴り</b> <kbd>K</kbd></span>'
     +'<span><b>上段回し蹴り</b> <kbd>L</kbd></span><span><b>下段蹴り</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突き</b> <kbd>I</kbd></span>',
-  touch:{block:['防御','長押し'],mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き'},
+    +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span>',
+  touch:{block:['防御','長押し'],mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き'},
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
   stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.36 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.37 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -797,6 +826,13 @@ zuki:{en:'Reverse Punch',steps:[
   {img:'assets/zuki-3.jpg',en:'Zanshin',edesc:'Snap the fist back along the same line, return to kamae and alertness.'}],
   apply:'Drive the punch straight into the opponent\u2019s face or torso (chudan) — the most direct scoring technique in sparring.',
   tips:['Reverse-punch power comes from hip rotation, not the arm — the arm only delivers it.','Hikite and the punch must sync: the faster the retracting hand, the heavier the punch.','The rear heel turns with the punch and the front foot pivots in — that is what grounds the power.']},
+seiken:{en:'Seiken Chudan Zuki (Middle Straight Punch)',steps:[
+  {en:'Kamae',edesc:'Standard sparring stance, fists guarding face and chest, weight settled and shoulders relaxed.'},
+  {img:'assets/seiken-1.svg',en:'Hikite & Chamber',edesc:'Chamber the punching fist at your ribs (fist tight to the side, wrist flat — never flipped or dropped too low) while the other hand snaps back to the hip as hikite. Shoulders and hips start to twist, channeling power from the floor through the rear leg and hip.'},
+  {img:'assets/seiken-2.svg',en:'Thrust Down Into the Chest',edesc:'Drive the fist straight out, but land it on the chest or solar plexus — never flat at shoulder height; punch slightly downward into the torso. Strike with the seiken (first two knuckles), wrist locked in line with the forearm; at impact the hip twist completes and the whole body tightens (kime).'},
+  {img:'assets/seiken-3.svg',en:'Zanshin',edesc:'Snap the fist back along the same line to guard your chest and return to kamae — a punch left hanging gives your middle away.'}],
+  apply:'Drive straight into the opponent\u2019s chest (Mune) or solar plexus (Mizoochi). This is the root of kihon: learn to punch down into the chest, never flat at shoulder height, and every other tsuki gains its aim.',
+  tips:['Aim at the chest/solar plexus, not shoulder height — punching flat is this technique\u2019s most common error.','Hikite and the punch must sync: the harder the retracting hand pulls, the heavier the punch.','Do not shrug the shoulder or lean in to reach — if you cannot reach, move your feet first.','In-game, press O (or the Chudan button): faster than the reverse punch but weaker — built for first strikes and combinations.']},
 uke:{en:'High Block',steps:[
   {en:'Kamae',edesc:'Standard sparring stance.'},
   {img:'assets/uke-1.jpg',en:'Raise the Block',edesc:'Raise the forearm above the head, keeping a fist\u2019s distance from the skull; pull the other hand to the hip as hikite and sink your weight slightly.'},
@@ -838,6 +874,13 @@ zuki:{name:'逆突き',steps:[
   {title:'残心',desc:'拳を同じ軌道で鋭く引き戻し、構えと警戒に戻る。'}],
   apply:'相手の顔面または胴体（中段）へまっすぐ打ち込む。組手で最も直接的な得点技。',
   tips:['逆突きの力は腕ではなく腰の回転から生まれる。腕は力を伝えるだけ。','引き手と突きは同時でなければならない。引く手が速いほど、突きが重くなる。','突くときに後ろのかかとが回り、前足が内側を向く――それが力を地面に根付かせる。']},
+seiken:{name:'正拳中段突き',steps:[
+  {title:'構え',desc:'標準的な組手の構え。両拳で顔と胸をガードし、重心を落ち着かせ、肩の力を抜く。'},
+  {title:'引き手と構え',desc:'突く拳を脇腹に引き付けて構える（拳は肋に密着、手首は平らに。返したり低く垂らしたりしない）。同時に反対の手を引き手として腰へ鋭く引く。肩と腰が捻れ始め、力が床から後ろ脚、腰を通って伝わる。'},
+  {title:'胸へ突き下ろす',desc:'拳をまっすぐ打ち出すが、着弾点は胸（Mune）または水月（Mizoochi）。肩の高さで水平に打つのは禁物――わずかに下向きに、胴体へ打ち込む。打つのは正拳（人差し指と中指の拳頭）、手首は前腕と一直線にロックする。命中した瞬間に腰の捻りが完成し、全身が引き締まる（極め）。'},
+  {title:'残心',desc:'拳を同じ軌道で鋭く引き戻して胸を守り、構えと警戒に戻る――突いたままにすると、中段を相手に明け渡すことになる。'}],
+  apply:'相手の胸（Mune）または水月（Mizoochi）へまっすぐ打ち込む。基本技（Kihon）の根幹であり、肩の高さで水平に打たず、胸へ突き下ろすことを身につければ、他の全ての突きに照準が備わる。',
+  tips:['狙いは胸・水月であり、肩の高さではない。水平に打つのがこの技で最も多い誤り。','引き手と突きは同時でなければならない。引く手が強いほど、突きが重くなる。','肩をすくめたり体を乗り出したりして届かせようとしない。届かなければ、まず足を運ぶ。ゲームでは O キー（逆突きより速く威力は小さい、先手と連打向き）。']},
 uke:{name:'上段受け',steps:[
   {title:'構え',desc:'標準的な組手の構え。'},
   {title:'受けを上げる',desc:'前腕を頭の上へ上げる。頭蓋から拳一つの距離を保つ。反対の手は引き手として腰へ引き、重心を少し沈める。'},
@@ -1284,9 +1327,9 @@ function tryHit(att,def){
    think: 思考间隔(秒,越小反应越快); block: 格挡概率; blockLow: 残血格挡概率
    dodge: 闪避概率; atkP: 进入攻击范围时出招概率; atkCd: 出招后冷却(秒); pool: 出招池 */
 const DIFFS={
-  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki']},
-  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','jodan']},
-  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','zuki','jodan','jodan']},
+  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','seiken']},
+  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','seiken','jodan']},
+  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','seiken','seiken','jodan','jodan']},
 };
 let aiDiff='normal', pickerOpen=false;
 function diffLabel(){ const d=DIFFS[aiDiff]; return LANG==='zh'?d.label:(LANG==='ja'?d.labelJa:d.labelEn); }
@@ -1649,7 +1692,7 @@ function dojoReplayPose(t){
 /* ================= 输入 ================= */
 const keys={left:false,right:false,up:false,down:false,block:false};
 const KEYMAP={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Space:'block'};
-const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki'};
+const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken'}; // v0.37: O=正拳中段突
 window.addEventListener('keydown',e=>{
   if(KEYMAP[e.code]||ATKMAP[e.code]) e.preventDefault();
   if(e.repeat) return;
