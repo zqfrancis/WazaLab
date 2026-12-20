@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.41">
+<meta name="wazalab-version" content="0.42">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -161,7 +161,7 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
     box-shadow:0 4px 14px rgba(0,0,0,.55);pointer-events:none;
   }
   #joystick.active #joyknob{background:radial-gradient(circle at 35% 30%, #ff8a90, var(--red));}
-  .actions{display:grid;grid-template-columns:repeat(6,1fr); /* v0.41: 11 个按钮两行(6+5) */gap:8px;flex:1 1 auto;min-width:0;}
+  .actions{display:grid;grid-template-columns:repeat(6,1fr); /* v0.42: 12 个按钮两行(6+6) */gap:8px;flex:1 1 auto;min-width:0;}
   .actions .tbtn{width:100%;height:60px;border-radius:14px;flex-direction:column;}
   .tbtn{
     width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.41</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.42</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -400,6 +400,7 @@ body[data-mode="demo"] #demoHint{display:block;}
       <span><b>正拳顎打</b> <kbd>[</kbd></span>
       <span><b>下突</b> <kbd>]</kbd></span>
       <span><b>里拳正面打</b> <kbd>\</kbd></span>
+      <span><b>里拳左右打</b> <kbd>;</kbd></span>
     </div>
 
     <div id="touchpad">
@@ -417,6 +418,7 @@ body[data-mode="demo"] #demoHint{display:block;}
         <button class="tbtn atk" data-k="ago"><span class="tlbl">顎打</span><small>[</small></button>
         <button class="tbtn atk" data-k="shita"><span class="tlbl">下突</span><small>]</small></button>
         <button class="tbtn atk" data-k="uraken"><span class="tlbl">里拳</span><small>\</small></button>
+        <button class="tbtn atk" data-k="sayu"><span class="tlbl">左右打</span><small>;</small></button>
       </div>
     </div>
   </div>
@@ -768,6 +770,33 @@ const TECHNIQUES=[
   atk:{zone:'high',damage:8,range:88,win:[2,0.10,1.0]},
 },
 {
+  id:'sayu', cn:'里拳左右打', jp:'裏拳左右打ち', roma:'Uraken Sayu Uchi',
+  stats:{速度:5,距离:2,威力:2},
+  vocab:[
+    {t:'Uraken / backfist',c:'裏拳 · 里拳（用拳背打）'},
+    {t:'Sayu / left and right',c:'左右 · 左右两侧'},
+    {t:'Yoko / side',c:'横 · 侧面'},
+    {t:'Hana / nose',c:'鼻 · 鼻子'},
+    {t:'Snap / whip-like flick',c:'鞭打 · 手腕放松、末端甩出'},
+  ],
+  apply:{zh:'防侧面来袭：有人从侧面抓你、撞你或出拳时，来不及转身正对，先用拳背横甩抽打对方鼻子（Hana），把他打停、打出空当，再转身正对。左右两侧都能打，所以叫「左右打」。它的价值是抢时间，不是打倒人。'},
+  steps:[
+    {jp:'構え',cn:'构え',desc:'标准组手构え，双拳护住面部与胸口。这一技打的是侧面——眼睛先用余光确认侧面来的是谁、在哪，再出手，不要闭着眼睛乱甩。'},
+    {img:'assets/sayu-1.svg',jp:'構え·横構え',cn:'横收拳·腕放松',desc:'打击拳屈肘横收在胸前，拳靠近对侧肩膀，肘尖指向要打的那一侧；另一手护住下巴。头先转向侧面看清目标，脚暂时不动、不转身。关键：手腕全程放松，不要绷紧——和正面打一样，里拳靠鞭打发力。不要把手臂高高抡起蓄势，那样又慢又把肋部全露出来。'},
+    {img:'assets/sayu-2.svg',jp:'裏拳左右打ち',cn:'横甩·拳背抽鼻',desc:'肩膀顺势转一点，前臂像甩门一样水平横甩出去，手腕在最后一刻放松地甩过去，用拳背（里拳）抽打侧面来袭者的鼻子。轨迹是水平的横扫：不是正面打的向前弹，也不是绕过对方手臂的回打。脚不转、身体不整圈转——转身就慢了，还把正面让给别人。命中瞬间才收紧，之前全程放松。'},
+    {img:'assets/sayu-3.svg',jp:'残心',cn:'残心·弹回转身',desc:'抽完前臂立刻弹回护住面部，眼睛回到正面；打出空当后立刻转身或移步正对来袭者。左右打只是抢时间的阻截，打完还背对侧面站着，下一拳就结实挨上了。'},
+  ],
+  tips:['和正面打分清：正面打向前弹抽正前方鼻子，左右打水平横甩抽侧面鼻子，头先转过去看清再打。','脚不转、身不整圈转：转身正对是打完之后的事，先横甩抢时间。','手腕放松、命中才收紧，和所有里拳一样；整条手臂抡圆就慢了。','游戏里按 ;（或「左右打」按钮）：高段判定，威力和距离略大于里拳正面打，起手略慢，贴身横扫抢先手用。'],
+  frames:[
+    {dur:0.28,ease:'io',pose:KAMAE},
+    {dur:0.09,ease:'io',pose:P({hipX:0,torso:-6,head:14,fSh:72,fEl:132,bSh:88,bEl:92,fHip:24,fKnee:18,fAnk:80,bHip:-22,bKnee:22,bAnk:80})},
+    {dur:0.08,ease:'out',pose:P({hipX:6,torso:20,head:16,fSh:104,fEl:10,bSh:86,bEl:90,fHip:25,fKnee:19,fAnk:80,bHip:-21,bKnee:23,bAnk:80})},
+    {dur:0.10,ease:'linear',pose:P({hipX:6,torso:20,head:16,fSh:104,fEl:10,bSh:86,bEl:90,fHip:25,fKnee:19,fAnk:80,bHip:-21,bKnee:23,bAnk:80})},
+    {dur:0.24,ease:'io',pose:KAMAE},
+  ],
+  atk:{zone:'high',damage:9,range:92,win:[2,0.10,1.0]},
+},
+{
   id:'uke', cn:'格挡', jp:'上段受け', roma:'Jodan Uke',
   stats:{速度:4,距离:1,威力:1},
   vocab:[
@@ -816,14 +845,14 @@ zh:{
     +'<span><b>绕后</b> 绕到身后逼其转身</span>'
     +'<span><b>前踢</b> <kbd>J</kbd></span><span><b>中段回旋踢</b> <kbd>K</kbd></span>'
     +'<span><b>高段回旋踢</b> <kbd>L</kbd></span><span><b>下段扫踢</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span><span><b>正拳上段突</b> <kbd>P</kbd></span><span><b>正拳顎打</b> <kbd>[</kbd></span><span><b>下突</b> <kbd>]</kbd></span><span><b>里拳正面打</b> <kbd>\\</kbd></span>',
-  touch:{block:['防','防御'],mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳'},
+    +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span><span><b>正拳上段突</b> <kbd>P</kbd></span><span><b>正拳顎打</b> <kbd>[</kbd></span><span><b>下突</b> <kbd>]</kbd></span><span><b>里拳正面打</b> <kbd>\\</kbd></span><span><b>里拳左右打</b> <kbd>;</kbd></span>',
+  touch:{block:['防','防御'],mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳',sayu:'左右打'},
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
   stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.41 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.42 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -852,14 +881,14 @@ en:{
     +'<span><b>Circle</b> get behind to force a turn</span>'
     +'<span><b>Front kick</b> <kbd>J</kbd></span><span><b>Mid roundhouse</b> <kbd>K</kbd></span>'
     +'<span><b>High roundhouse</b> <kbd>L</kbd></span><span><b>Low kick</b> <kbd>U</kbd></span>'
-    +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span><span><b>Seiken jodan</b> <kbd>P</kbd></span><span><b>Ago uchi</b> <kbd>[</kbd></span><span><b>Shita zuki</b> <kbd>]</kbd></span><span><b>Uraken</b> <kbd>\\</kbd></span>',
-  touch:{block:['Block','hold'],mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken'},
+    +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span><span><b>Seiken jodan</b> <kbd>P</kbd></span><span><b>Ago uchi</b> <kbd>[</kbd></span><span><b>Shita zuki</b> <kbd>]</kbd></span><span><b>Uraken</b> <kbd>\\</kbd></span><span><b>Sayu uraken</b> <kbd>;</kbd></span>',
+  touch:{block:['Block','hold'],mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken',sayu:'Sayu'},
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
   stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.41 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.42 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -888,14 +917,14 @@ ja:{
     +'<span><b>回り込み</b> 背後に回って相手を振り向かせる</span>'
     +'<span><b>前蹴り</b> <kbd>J</kbd></span><span><b>中段回し蹴り</b> <kbd>K</kbd></span>'
     +'<span><b>上段回し蹴り</b> <kbd>L</kbd></span><span><b>下段蹴り</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span><span><b>正拳上段突き</b> <kbd>P</kbd></span><span><b>正拳顎打ち</b> <kbd>[</kbd></span><span><b>下突き</b> <kbd>]</kbd></span><span><b>裏拳正面打ち</b> <kbd>\\</kbd></span>',
-  touch:{block:['防御','長押し'],mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳'},
+    +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span><span><b>正拳上段突き</b> <kbd>P</kbd></span><span><b>正拳顎打ち</b> <kbd>[</kbd></span><span><b>下突き</b> <kbd>]</kbd></span><span><b>裏拳正面打ち</b> <kbd>\\</kbd></span><span><b>裏拳左右打ち</b> <kbd>;</kbd></span>',
+  touch:{block:['防御','長押し'],mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳',sayu:'左右打ち'},
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
   stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.41 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.42 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -977,6 +1006,13 @@ uraken:{en:'Uraken Shomen Uchi (Front Backfist Strike)',steps:[
   {img:'assets/uraken-3.svg',en:'Zanshin — Snap Back to Guard',edesc:'Snap the forearm straight back to guard your face and return to kamae. The backfist\u2019s power comes from the speed of the flick, not from staying there — a fist left on the opponent\u2019s face is a hand offered up to be grabbed.'}],
   apply:'Crack the back of the fist onto the opponent\u2019s nose (Hana) at close range. When you are too close to chamber and pull back for a straight punch, the uraken needs no wind-up: the forearm whips out around the elbow and the backfist snaps onto the nose, then recoils at once. Its weapons are speed and surprise, not weight.',
   tips:['Keep it distinct from the jodan punch: that thrusts the knuckles straight at the nose/chin; the uraken whips the back of the fist onto the nose — a relaxed wrist is its soul.','The elbow is the pivot and the upper arm stays put; swinging the whole arm is slower and bares your chest.','Stay relaxed until impact, tighten only at the moment of contact — tensing early is tying a knot in your own whip.','In-game, press \\ (or the Uraken button): high-zone hit with the fastest start-up, but the weakest punch and short range — use it to seize the initiative in close or open a combination.']},
+sayu:{en:'Uraken Sayu Uchi (Side Backfist Strike)',steps:[
+  {en:'Kamae',edesc:'Standard sparring stance, fists guarding face and chest. This technique strikes to the side \u2014 first confirm with your peripheral vision who is coming from the side and where, then strike. Never swing blind.'},
+  {img:'assets/sayu-1.svg',en:'Fold Across the Chest, Keep the Wrist Loose',edesc:'Fold the striking arm across your chest, fist drawn in toward the opposite shoulder, elbow pointing at the side you will strike; the other hand guards your chin. Turn your head to the side and see the target first \u2014 your feet stay put, you do not turn your body yet. The key: keep the wrist completely relaxed, never tense \u2014 like the front backfist, this strikes like a whip. Do not raise the arm high to wind up: that is slow and bares your ribs.'},
+  {img:'assets/sayu-2.svg',en:'Swing Sideways onto the Nose',edesc:'Let the shoulder turn a little and swing the forearm out horizontally, like flinging a door open; the wrist flicks loose at the last instant so the back of the fist cracks onto the side attacker\u2019s nose. The path is a horizontal sweep: not the forward snap of the front backfist, and not a round swing over the opponent\u2019s arm. Feet stay planted and the body does not spin \u2014 turning first is too slow and offers your front to everyone else. Stay relaxed the whole way and tighten only at impact.'},
+  {img:'assets/sayu-3.svg',en:'Zanshin \u2014 Snap Back, Then Turn',edesc:'Snap the forearm straight back to guard your face and bring your eyes back to the front; once you have bought the opening, immediately turn or step to face the attacker. The side backfist only buys time \u2014 keep standing side-on after it and the next punch lands clean.'}],
+  apply:'Defend against an attack from the side: when someone grabs, charges or punches from your side and there is no time to turn and face them, crack the back of the fist sideways onto their nose (Hana) to stop them and buy an opening, then turn to face them. It works to the left and to the right \u2014 hence \u201csayu\u201d (left-right). Its value is buying time, not finishing anyone.',
+  tips:['Keep it distinct from the front backfist: that snaps forward at the nose in front of you; the sayu swings horizontally at the nose beside you \u2014 turn your head and see it first.','Feet planted, no full body spin: turning to face them happens after the strike; swing sideways first to buy time.','Relaxed wrist, tighten only at impact, like every uraken; swinging the whole arm in a big circle is slow.','In-game, press ; (or the Sayu button): high-zone hit, slightly stronger and longer-ranged than the front backfist but a touch slower to start \u2014 a close-range sideways sweep to seize the initiative.']},
 uke:{en:'High Block',steps:[
   {en:'Kamae',edesc:'Standard sparring stance.'},
   {img:'assets/uke-1.jpg',en:'Raise the Block',edesc:'Raise the forearm above the head, keeping a fist\u2019s distance from the skull; pull the other hand to the hip as hikite and sink your weight slightly.'},
@@ -1053,6 +1089,13 @@ uraken:{name:'裏拳正面打ち',steps:[
   {title:'残心・弾いて戻す',desc:'打ち終わったら前腕をすぐに弾いて戻し、顔を守って構えに戻る。裏拳の威力はしなりの速さから生まれ、留まることからは生まれない。拳を相手の顔に残すのは、手を掴まれるために差し出すようなものである。'}],
   apply:'近距離から拳の背で相手の鼻（Hana）を打つ。近すぎて拳を引いて直線の突きを打つ余地がないとき、裏拳は構え直しを必要としない。前腕が肘を軸に鞭のようにしなり、裏拳が鼻に当たり、すぐに弾いて戻る。その武器は重さではなく、速さと不意打ちである。',
   tips:['上段突きと混同しない。上段突きは正拳で鼻・顎へまっすぐ突き、裏拳は拳の背で鼻を鞭のように打つ。緩めた手首がその魂である。','肘が軸であり、上腕は動かさない。腕全体を振り回すと遅くなり、胸もさらけ出す。','当たるまでは緩め、当たる瞬間だけ引き締める。早く固めるのは自分の鞭に結び目を作るようなもの。ゲームでは \\ キー（上段判定、出だしは最速だが威力は最小で距離も短い。接近戦で先手を取るか、連打の起点に使う）。']},
+sayu:{name:'裏拳左右打ち',steps:[
+  {title:'構え',desc:'標準的な組手の構え。両拳で顔と胸をガードする。これは側面を打つ技である。まず視野の端で、側面から来るのが誰か、どこにいるかを確認してから打つ。目を閉じてやみくもに振らない。'},
+  {title:'横に構え、手首を緩める',desc:'打つ腕を胸の前で横に曲げ、拳を反対側の肩の近くに引き付け、肘先を打つ側に向ける。反対の手で顎を守る。まず頭を側面へ向けて目標を見定める。足はまだ動かさず、体も回さない。肝心なのは手首を終始緩めること。正面打ちと同じく、裏拳は鞭のように打つ。腕を高く振り上げて構え直さない。遅くなり、肋もさらけ出す。'},
+  {title:'横に振って鼻を打つ',desc:'肩を少し回し、前腕を扉を勢いよく開けるように水平に横へ振り出す。最後の一瞬に手首を緩めて振り抜き、拳の背（裏拳）で側面から来た相手の鼻を打つ。軌道は水平の横振りである。正面打ちの前へのしなりでも、相手の腕を回り込む回し打ちでもない。足は回さず、体も一回転させない。先に回れば遅くなり、正面を他者に明け渡す。当たる瞬間だけ引き締め、それまでは終始緩める。'},
+  {title:'残心・弾いて戻し、向き直る',desc:'打ち終わったら前腕をすぐに弾いて戻し、顔を守って視線を正面に戻す。空きを作ったら、すぐに向き直るか足を運んで相手と正対する。左右打ちは時間を稼ぐための阻截にすぎない。打った後も側面を向けたまま立っていれば、次の突きがまともに当たる。'}],
+  apply:'側面からの攻撃を防ぐ。側面から掴まれたり、ぶつかられたり、突かれたりして、向き直る余裕がないとき、拳の背を横に振って相手の鼻（Hana）を打ち、動きを止めて空きを作ってから向き直る。左右どちらへも打てるため「左右打ち」と呼ばれる。その価値は相手を倒すことではなく、時間を稼ぐことにある。',
+  tips:['正面打ちと混同しない。正面打ちは正面の鼻へ前へしならせ、左右打ちは側面の鼻へ水平に横振りする。まず頭を向けて見定めてから打つ。','足は回さず、体も一回転させない。相手と正対するのは打った後のこと。まず横に振って時間を稼ぐ。','手首は緩め、当たる瞬間だけ引き締める。腕全体を大きく振り回すと遅くなる。ゲームでは ; キー（上段判定、正面打ちより威力と間合いは少し上だが、出だしは少し遅い。接近戦で横振りして先手を取る）。']},
 uke:{name:'上段受け',steps:[
   {title:'構え',desc:'標準的な組手の構え。'},
   {title:'受けを上げる',desc:'前腕を頭の上へ上げる。頭蓋から拳一つの距離を保つ。反対の手は引き手として腰へ引き、重心を少し沈める。'},
@@ -1499,9 +1542,9 @@ function tryHit(att,def){
    think: 思考间隔(秒,越小反应越快); block: 格挡概率; blockLow: 残血格挡概率
    dodge: 闪避概率; atkP: 进入攻击范围时出招概率; atkCd: 出招后冷却(秒); pool: 出招池 */
 const DIFFS={
-  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','seiken','jodanzuki','ago','shita','uraken']},
-  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','seiken','jodanzuki','ago','shita','uraken','jodan']},
-  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','seiken','jodanzuki','jodanzuki','ago','ago','shita','shita','uraken','uraken','jodan','jodan']},
+  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','seiken','jodanzuki','ago','shita','uraken','sayu']},
+  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','jodan']},
+  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','seiken','jodanzuki','jodanzuki','ago','ago','shita','shita','uraken','uraken','sayu','jodan','jodan']},
 };
 let aiDiff='normal', pickerOpen=false;
 function diffLabel(){ const d=DIFFS[aiDiff]; return LANG==='zh'?d.label:(LANG==='ja'?d.labelJa:d.labelEn); }
@@ -1864,7 +1907,7 @@ function dojoReplayPose(t){
 /* ================= 输入 ================= */
 const keys={left:false,right:false,up:false,down:false,block:false};
 const KEYMAP={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Space:'block'};
-const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken',KeyP:'jodanzuki',BracketLeft:'ago',BracketRight:'shita',Backslash:'uraken'}; // v0.41: \\=里拳正面打
+const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken',KeyP:'jodanzuki',BracketLeft:'ago',BracketRight:'shita',Backslash:'uraken',Semicolon:'sayu'}; // v0.42: ;=里拳左右打
 window.addEventListener('keydown',e=>{
   if(KEYMAP[e.code]||ATKMAP[e.code]) e.preventDefault();
   if(e.repeat) return;
