@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.46">
+<meta name="wazalab-version" content="0.47">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -161,7 +161,7 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
     box-shadow:0 4px 14px rgba(0,0,0,.55);pointer-events:none;
   }
   #joystick.active #joyknob{background:radial-gradient(circle at 35% 30%, #ff8a90, var(--red));}
-  .actions{display:grid;grid-template-columns:repeat(8,1fr); /* v0.46: 16 个按钮两行(8+8) */gap:8px;flex:1 1 auto;min-width:0;}
+  .actions{display:grid;grid-template-columns:repeat(9,1fr); /* v0.47: 17 个按钮两行(9+8) */gap:8px;flex:1 1 auto;min-width:0;}
   .actions .tbtn{width:100%;height:60px;border-radius:14px;flex-direction:column;}
   .tbtn{
     width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.46</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.47</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -405,6 +405,7 @@ body[data-mode="demo"] #demoHint{display:block;}
       <span><b>里拳回打</b> <kbd>,</kbd></span>
       <span><b>横肘打</b> <kbd>.</kbd></span>
       <span><b>上提肘打</b> <kbd>/</kbd></span>
+      <span><b>下砸肘打</b> <kbd>N</kbd></span>
     </div>
 
     <div id="touchpad">
@@ -427,6 +428,7 @@ body[data-mode="demo"] #demoHint{display:block;}
         <button class="tbtn atk" data-k="mawashi"><span class="tlbl">回打</span><small>,</small></button>
         <button class="tbtn atk" data-k="hiji"><span class="tlbl">横肘</span><small>.</small></button>
         <button class="tbtn atk" data-k="hijiage"><span class="tlbl">上提肘</span><small>/</small></button>
+        <button class="tbtn atk" data-k="hijioroshi"><span class="tlbl">下砸肘</span><small>N</small></button>
       </div>
     </div>
   </div>
@@ -902,7 +904,7 @@ const TECHNIQUES=[
     {img:'assets/hijiage-2.svg',jp:'肘打ち上げ',cn:'上挑·肘尖打胸/下巴',desc:'沉下去的身体猛地起身，送髋上顶，折紧的手臂被身体带着向上挑，肘尖（Hiji）自下而上打对方胸口（Mune）；若你比对方矮，肘尖的落点正好升到下巴（Ago）。轨迹是竖直的上挑：和横肘打的水平横扫正好成一对，一个横、一个竖。前臂全程折紧、掌心始终贴耳，命中瞬间全身收紧。'},
     {img:'assets/hijiage-3.svg',jp:'残心',cn:'残心·收肘护头',desc:'打完立刻把肘收回护住面部，身体沉回构え。贴身距离下对方的反击来得最快，肘停在高处、胸口打开，下一击就进来了；若是解双手抓腕，打完顺势把被抓的手抽回护头。'},
   ],
-  tips:['掌心贴耳、前臂全程折紧：肘尖是打击面，手臂打开抡圆又慢又弱，还把胸口全露出来。','力量来自沉身起身+送髋上顶：先沉肘蓄势、再整个人向上顶，不要只用肩膀把肘抬起来。','贴身才用：拳伸不直的距离、被双手抓腕时上挑解脱；个子矮打高个时落点正好是下巴。','游戏里按 /（或「上提肘」按钮）：高段判定，距离最短，贴身挑打下巴或格挡后反击用。'],
+  tips:['掌心贴耳、前臂全程折紧：肘尖是打击面，手臂打开抡圆又慢又弱，还把胸口全露出来。','力量来自沉身起身+送髋上顶：先沉肘蓄势、再整个人向上顶，不要只用肩膀把肘抬起来。','贴身才用：拳伸不直的距离、被双手抓腕时上挑解脱；个子矮打高个时落点正好是下巴。','游戏里按 /（或「上提肘」按钮）：高段判定，距离很短，贴身挑打下巴或格挡后反击用。'],
   frames:[
     {dur:0.28,ease:'io',pose:KAMAE},
     {dur:0.11,ease:'io',pose:P({hipX:-2,torso:-8,head:6,fSh:34,fEl:142,bSh:88,bEl:92,fHip:26,fKnee:22,fAnk:80,bHip:-20,bKnee:26,bAnk:80})},
@@ -911,6 +913,33 @@ const TECHNIQUES=[
     {dur:0.24,ease:'io',pose:KAMAE},
   ],
   atk:{zone:'high',damage:13,range:70,win:[2,0.10,1.0]},
+},
+{
+  id:'hijioroshi', cn:'下砸肘打', jp:'肘打ち下ろし', roma:'Hiji Uchi Oroshi',
+  stats:{速度:2,距离:1,威力:5},
+  vocab:[
+    {t:'Hiji / elbow',c:'肘 · 肘尖（打击面）'},
+    {t:'Oroshi / downward, dropping',c:'下ろし · 向下砸落'},
+    {t:'Sebone / spine',c:'背骨 · 脊柱（打击目标）'},
+    {t:'Gedan / lower level',c:'下段 · 下段判定'},
+    {t:'Taiju / body weight',c:'体重 · 沉身压体重发力'},
+  ],
+  apply:{zh:'贴身向下砸肘：对方被打得弯腰、被拉低身位，或贴身纠缠中背部露出来时，把折紧的肘举到高处，再整个人沉下去，用肘尖自上而下砸对方脊柱（Sebone）。书里把这一技归在下段：打击点不在站直的对手身上，而在弯下腰的对手背上。肘尖加上沉落的体重，是肘法三技里最重的一砸；但举肘蓄势的动作大、起手慢，要等对方弯腰或被控制住再用。'},
+  steps:[
+    {jp:'構え',cn:'构え',desc:'标准组手构え，双拳护住面部与胸口。下砸肘打是贴身技，而且要等时机：对方弯腰、被拉低或背部露出时才成立。对方站直正对你时不要举肘——肘举到头顶，胸口和肋部全打开，正好挨打。'},
+    {img:'assets/hijioroshi-1.svg',jp:'構え·肘構え',cn:'举肘蓄势·肘尖朝下',desc:'打击臂屈肘折紧，整条手臂举到头侧上方，前臂折回贴近头部，肘尖朝下对准要砸落的路线；身体微微起高蓄势。另一手护住下巴（或按住对方肩背）。关键：前臂全程折紧不要打开，举的是整条折紧的手臂，不是把手甩到头顶——手臂一打开，下砸就变成慢吞吞的抡臂。'},
+    {img:'assets/hijioroshi-2.svg',jp:'肘打ち下ろし',cn:'沉身下砸·肘尖砸脊柱',desc:'整个人猛地沉下去——屈膝、沉髋，把体重压上去，折紧的手臂被身体带着自上而下砸落，肘尖（Hiji）砸在对方脊柱（Sebone）上。轨迹是竖直的下砸：和上提肘打的竖直上挑正好成一对，一个向上挑、一个向下砸；横肘打管横向，三技凑齐肘的三个方向。力量来自沉落的体重，不是肩膀往下甩；命中瞬间全身收紧。'},
+    {img:'assets/hijioroshi-3.svg',jp:'残心',cn:'残心·收肘护头',desc:'砸完立刻把肘收回护住面部，身体沉回构え。这一砸动作大、收招慢，对方若没被砸倒，反击正对着你打开的胸口来；肘停在低处不收回，下一击就进来了。'},
+  ],
+  tips:['肘尖是打击面，前臂全程折紧；举肘时手臂打开抡圆又慢又弱，还把胸口全露出来。','力量来自沉身压体重：举肘蓄势后整个人沉下去砸，不要只用肩膀把肘甩下来。','等对方弯腰或被拉低、脊柱露出来再砸；对方站直时举肘等于送胸口。','游戏里按 N（或「下砸肘」按钮）：下段判定，距离最短、起手最慢但威力大，贴身重砸或格挡后反击用。'],
+  frames:[
+    {dur:0.28,ease:'io',pose:KAMAE},
+    {dur:0.14,ease:'io',pose:P({hipY:96,hipX:-2,torso:-10,head:6,fSh:138,fEl:140,bSh:88,bEl:92,fHip:24,fKnee:18,fAnk:80,bHip:-21,bKnee:22,bAnk:80})},
+    {dur:0.09,ease:'out',pose:P({hipY:110,hipX:8,torso:24,head:10,fSh:42,fEl:138,fSwing:0.15,bSh:84,bEl:94,fHip:28,fKnee:26,fAnk:80,bHip:-18,bKnee:30,bAnk:80})},
+    {dur:0.12,ease:'linear',pose:P({hipY:110,hipX:8,torso:24,head:10,fSh:42,fEl:138,fSwing:0.15,bSh:84,bEl:94,fHip:28,fKnee:26,fAnk:80,bHip:-18,bKnee:30,bAnk:80})},
+    {dur:0.26,ease:'io',pose:KAMAE},
+  ],
+  atk:{zone:'low',damage:14,range:68,win:[2,0.10,1.0]},
 },
 {
   id:'uke', cn:'格挡', jp:'上段受け', roma:'Jodan Uke',
@@ -961,14 +990,14 @@ zh:{
     +'<span><b>绕后</b> 绕到身后逼其转身</span>'
     +'<span><b>前踢</b> <kbd>J</kbd></span><span><b>中段回旋踢</b> <kbd>K</kbd></span>'
     +'<span><b>高段回旋踢</b> <kbd>L</kbd></span><span><b>下段扫踢</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span><span><b>正拳上段突</b> <kbd>P</kbd></span><span><b>正拳顎打</b> <kbd>[</kbd></span><span><b>下突</b> <kbd>]</kbd></span><span><b>里拳正面打</b> <kbd>\\</kbd></span><span><b>里拳左右打</b> <kbd>;</kbd></span><span><b>里拳脾脏打</b> <kbd>\'</kbd></span><span><b>里拳回打</b> <kbd>,</kbd></span><span><b>横肘打</b> <kbd>.</kbd></span><span><b>上提肘打</b> <kbd>/</kbd></span>',
-  touch:{block:['防','防御'],mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳',sayu:'左右打',hizo:'脾脏打',mawashi:'回打',hiji:'横肘',hijiage:'上提肘'},
+    +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span><span><b>正拳上段突</b> <kbd>P</kbd></span><span><b>正拳顎打</b> <kbd>[</kbd></span><span><b>下突</b> <kbd>]</kbd></span><span><b>里拳正面打</b> <kbd>\\</kbd></span><span><b>里拳左右打</b> <kbd>;</kbd></span><span><b>里拳脾脏打</b> <kbd>\'</kbd></span><span><b>里拳回打</b> <kbd>,</kbd></span><span><b>横肘打</b> <kbd>.</kbd></span><span><b>上提肘打</b> <kbd>/</kbd></span><span><b>下砸肘打</b> <kbd>N</kbd></span>',
+  touch:{block:['防','防御'],mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳',sayu:'左右打',hizo:'脾脏打',mawashi:'回打',hiji:'横肘',hijiage:'上提肘',hijioroshi:'下砸肘'},
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
   stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.46 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.47 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -997,14 +1026,14 @@ en:{
     +'<span><b>Circle</b> get behind to force a turn</span>'
     +'<span><b>Front kick</b> <kbd>J</kbd></span><span><b>Mid roundhouse</b> <kbd>K</kbd></span>'
     +'<span><b>High roundhouse</b> <kbd>L</kbd></span><span><b>Low kick</b> <kbd>U</kbd></span>'
-    +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span><span><b>Seiken jodan</b> <kbd>P</kbd></span><span><b>Ago uchi</b> <kbd>[</kbd></span><span><b>Shita zuki</b> <kbd>]</kbd></span><span><b>Uraken</b> <kbd>\\</kbd></span><span><b>Sayu uraken</b> <kbd>;</kbd></span><span><b>Hizo uraken</b> <kbd>\'</kbd></span><span><b>Mawashi uraken</b> <kbd>,</kbd></span><span><b>Yoko hiji</b> <kbd>.</kbd></span><span><b>Rising elbow</b> <kbd>/</kbd></span>',
-  touch:{block:['Block','hold'],mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken',sayu:'Sayu',hizo:'Hizo',mawashi:'Mawashi',hiji:'Elbow',hijiage:'Rising Elbow'},
+    +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span><span><b>Seiken jodan</b> <kbd>P</kbd></span><span><b>Ago uchi</b> <kbd>[</kbd></span><span><b>Shita zuki</b> <kbd>]</kbd></span><span><b>Uraken</b> <kbd>\\</kbd></span><span><b>Sayu uraken</b> <kbd>;</kbd></span><span><b>Hizo uraken</b> <kbd>\'</kbd></span><span><b>Mawashi uraken</b> <kbd>,</kbd></span><span><b>Yoko hiji</b> <kbd>.</kbd></span><span><b>Rising elbow</b> <kbd>/</kbd></span><span><b>Downward elbow</b> <kbd>N</kbd></span>',
+  touch:{block:['Block','hold'],mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken',sayu:'Sayu',hizo:'Hizo',mawashi:'Mawashi',hiji:'Elbow',hijiage:'Rising Elbow',hijioroshi:'Down Elbow'},
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
   stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.46 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.47 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -1033,14 +1062,14 @@ ja:{
     +'<span><b>回り込み</b> 背後に回って相手を振り向かせる</span>'
     +'<span><b>前蹴り</b> <kbd>J</kbd></span><span><b>中段回し蹴り</b> <kbd>K</kbd></span>'
     +'<span><b>上段回し蹴り</b> <kbd>L</kbd></span><span><b>下段蹴り</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span><span><b>正拳上段突き</b> <kbd>P</kbd></span><span><b>正拳顎打ち</b> <kbd>[</kbd></span><span><b>下突き</b> <kbd>]</kbd></span><span><b>裏拳正面打ち</b> <kbd>\\</kbd></span><span><b>裏拳左右打ち</b> <kbd>;</kbd></span><span><b>裏拳脾臓打ち</b> <kbd>\'</kbd></span><span><b>裏拳回し打ち</b> <kbd>,</kbd></span><span><b>横肘打ち</b> <kbd>.</kbd></span><span><b>肘打ち上げ</b> <kbd>/</kbd></span>',
-  touch:{block:['防御','長押し'],mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳',sayu:'左右打ち',hizo:'脾臓打ち',mawashi:'回し打ち',hiji:'横肘打ち',hijiage:'肘打ち上げ'},
+    +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span><span><b>正拳上段突き</b> <kbd>P</kbd></span><span><b>正拳顎打ち</b> <kbd>[</kbd></span><span><b>下突き</b> <kbd>]</kbd></span><span><b>裏拳正面打ち</b> <kbd>\\</kbd></span><span><b>裏拳左右打ち</b> <kbd>;</kbd></span><span><b>裏拳脾臓打ち</b> <kbd>\'</kbd></span><span><b>裏拳回し打ち</b> <kbd>,</kbd></span><span><b>横肘打ち</b> <kbd>.</kbd></span><span><b>肘打ち上げ</b> <kbd>/</kbd></span><span><b>肘打ち下ろし</b> <kbd>N</kbd></span>',
+  touch:{block:['防御','長押し'],mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳',sayu:'左右打ち',hizo:'脾臓打ち',mawashi:'回し打ち',hiji:'横肘打ち',hijiage:'肘打ち上げ',hijioroshi:'肘打ち下ろし'},
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
   stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.46 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.47 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -1156,7 +1185,14 @@ hijiage:{en:'Hiji Uchi Age (Rising Elbow Strike)',steps:[
   {img:'assets/hijiage-2.svg',en:'Rise and Drive the Elbow Up into the Chest / Chin',edesc:'Rise sharply out of the sink and drive the hips up, letting the body carry the folded arm upward so the point of the elbow (Hiji) strikes up into their chest (Mune); if you are shorter than them, the elbow lands right on the chin (Ago) instead. The path is a vertical rise \u2014 the partner of the horizontal elbow\u2019s level sweep: one goes across, this one goes up. Keep the forearm folded and the palm by your ear throughout, and tighten the whole body at impact.'},
   {img:'assets/hijiage-3.svg',en:'Zanshin \u2014 Pull the Elbow Back to Guard',edesc:'Pull the elbow straight back to guard your face and settle back into kamae. At clinch range their counter comes fastest of all \u2014 leave the elbow hanging high with your chest open and the next strike is already in. If you used it to break a two-handed wrist grip, pull the freed hand back to guard as you recover.'}],
   apply:'A close-range rising elbow: when you are too close for punches or kicks to extend, or they have closed in and tied you up, sink the elbow and drive it sharply upward into their chest \u2014 and if you are the shorter fighter, that same rise lands squarely on the chin, which makes it a smaller fighter\u2019s weapon against a taller opponent. It also breaks a two-handed wrist grip \u2014 when they grab one of your wrists with both hands, keep your palm by your ear and drive the elbow tip up, prising the grip open as you counter.',
-  tips:['Palm to ear, forearm folded throughout: the elbow tip is the striking surface; opening the arm into a big swing is slow and weak, and bares your chest.','Power comes from sinking then rising with the hips driving up: sink the elbow to load, then drive your whole body upward \u2014 never just lift the elbow with the shoulder.','Use it only in close: at a range where a punch cannot extend, or to rise free of a two-handed wrist grip; shorter fighters land it on the chin.','In-game, press / (or the Rising Elbow button): high-zone hit with the shortest range \u2014 a clinch-range rising shot to the chin or a counter after blocking.']},
+  tips:['Palm to ear, forearm folded throughout: the elbow tip is the striking surface; opening the arm into a big swing is slow and weak, and bares your chest.','Power comes from sinking then rising with the hips driving up: sink the elbow to load, then drive your whole body upward \u2014 never just lift the elbow with the shoulder.','Use it only in close: at a range where a punch cannot extend, or to rise free of a two-handed wrist grip; shorter fighters land it on the chin.','In-game, press / (or the Rising Elbow button): high-zone hit with a very short range \u2014 a clinch-range rising shot to the chin or a counter after blocking.']},
+hijioroshi:{en:'Hiji Uchi Oroshi (Downward Elbow Strike)',steps:[
+  {en:'Kamae',edesc:'Standard sparring stance, fists guarding face and chest. The downward elbow is a clinch-range technique that needs its moment: it works when they are bent over, pulled down, or their back is exposed. Never raise the elbow against an opponent standing upright and facing you — lifting the elbow overhead opens your whole chest and ribs to their counter.'},
+  {img:'assets/hijioroshi-1.svg',en:'Raise the Folded Elbow, Tip Pointing Down',edesc:'Fold the striking arm tight and raise the whole folded arm up beside your head, forearm drawn back close to your skull, elbow tip pointing down along the line it will drop on; rise slightly onto the load. The other hand guards your chin (or pins their shoulder or back). The key: keep the forearm folded throughout — you raise a folded arm, you do not fling your hand overhead. Open the arm and the drop becomes a slow, weak swing.'},
+  {img:'assets/hijioroshi-2.svg',en:'Sink and Smash the Elbow Down onto the Spine',edesc:'Drop your whole body sharply — bend the knees, sink the hips, and put your body weight behind it — letting the body carry the folded arm down so the point of the elbow (Hiji) smashes onto their spine (Sebone). The path is a vertical drop: the partner of the rising elbow’s vertical rise, one going up and this one coming down; with the horizontal elbow covering sideways, the three techniques complete the elbow’s three directions. The power comes from falling body weight, not from swinging the shoulder down; tighten the whole body at impact.'},
+  {img:'assets/hijioroshi-3.svg',en:'Zanshin — Pull the Elbow Back to Guard',edesc:'Pull the elbow straight back to guard your face and settle back into kamae. This is a big motion with a slow recovery — if it does not drop them, their counter comes straight at your open chest. Leave the elbow hanging low and the next strike is already in.'}],
+  apply:'A close-range downward elbow: when they have been bent over by a strike, pulled down in the clinch, or their back is exposed, raise the folded elbow high and sink your whole body, smashing the elbow tip down onto their spine (Sebone). The book classes this as a lower-level (gedan) technique: the target is not a standing opponent but the back of one who is bent over. Elbow tip plus falling body weight makes it the heaviest of the three elbow strikes — but raising the elbow is a big, slow wind-up, so wait until they are bent over or controlled before using it.',
+  tips:['The elbow tip is the striking surface and the forearm stays folded throughout; opening the arm into a big overhead swing is slow and weak, and bares your chest.','Power comes from sinking your body weight: raise the elbow to load, then drop your whole body into the smash — never just swing the elbow down with the shoulder.','Wait until they are bent over or pulled down with the spine exposed; raising the elbow against a standing opponent just offers your chest.','In-game, press N (or the Down Elbow button): low-zone hit with the shortest range and slowest start but heavy damage — a clinch-range smash or a counter after blocking.']},
 uke:{en:'High Block',steps:[
   {en:'Kamae',edesc:'Standard sparring stance.'},
   {img:'assets/uke-1.jpg',en:'Raise the Block',edesc:'Raise the forearm above the head, keeping a fist\u2019s distance from the skull; pull the other hand to the hip as hikite and sink your weight slightly.'},
@@ -1267,7 +1303,14 @@ hijiage:{name:'肘打ち上げ',steps:[
   {title:'起き上がって肘先を胸・顎へ打ち上げる',desc:'沈んだ体勢から勢いよく起き上がり、腰を押し上げ、畳んだ腕を体に運ばれるように上へ打ち上げ、肘先（Hiji）で相手の胸（Mune）を下から打つ。自分が相手より背が低ければ、肘先の到達点はちょうど顎（Ago）になる。軌道は垂直の打ち上げであり、横肘打ちの水平の横振りと対になる。一つは横、これは縦である。前腕は終始畳んだまま、掌は耳のそばに保ち、当たる瞬間に全身を引き締める。'},
   {title:'残心・肘を戻してガード',desc:'打ち終わったら肘をすぐに引き戻して顔を守り、構えへ戻る。接近戦では相手の反撃が最も速く来る。肘を高い位置に残して胸を開けば、次の攻撃が入ってくる。両手の手首掴みを振りほどくために使った場合は、自由になった手をガードへ引き戻す。'}],
   apply:'接近戦で肘を打ち上げる。突きや蹴りが伸びきらないほど近いとき、あるいは相手が近づいて組み付いてきたとき、肘を沈めてから鋭く上へ打ち上げ、相手の胸を打つ。自分が背の低い側であれば、同じ打ち上げがそのまま顎に当たるため、小柄な者が大柄な相手に使う武器になる。両手で手首を掴まれた場合の解きにもなる。相手が自分の片方の手首を両手で掴んだら、掌を耳のそばに保ったまま肘先を上へ打ち上げ、掴みをこじ開けると同時に反撃する。',
-  tips:['掌は耳に付け、前腕は終始畳んだままにする。打撃面は肘先であり、腕を開いて大きく振り回せば遅く弱くなり、胸もさらす。','力は沈んでから起き上がり、腰を押し上げることから生まれる。肘を沈めて溜め、全身を上へ押し上げる。肩だけで肘を持ち上げない。','使うのは接近戦だけ。突きが伸びきらない間合いか、両手の手首掴みを振りほどくとき。背の低い者は顎に当てる。ゲームでは / キー（上段判定、間合いは最も短い。接近戦で顎へ打ち上げる一撃、受けの後の反撃に使う）。']},
+  tips:['掌は耳に付け、前腕は終始畳んだままにする。打撃面は肘先であり、腕を開いて大きく振り回せば遅く弱くなり、胸もさらす。','力は沈んでから起き上がり、腰を押し上げることから生まれる。肘を沈めて溜め、全身を上へ押し上げる。肩だけで肘を持ち上げない。','使うのは接近戦だけ。突きが伸びきらない間合いか、両手の手首掴みを振りほどくとき。背の低い者は顎に当てる。ゲームでは / キー（上段判定、間合いはとても短い。接近戦で顎へ打ち上げる一撃、受けの後の反撃に使う）。']},
+hijioroshi:{name:'肘打ち下ろし',steps:[
+  {title:'構え',desc:'標準的な組手の構え。両拳で顔と胸をガードする。肘打ち下ろしは接近戦の技であり、好機を待つ技でもある。相手が前かがみになったとき、引き下げられたとき、背中がさらされたときに成立する。相手がまっすぐ立って正対しているときに肘を上げてはならない。肘を頭上に上げれば胸と肋がすべて開き、反撃の的になる。'},
+  {title:'畳んだ肘を上げ、肘先を下へ向ける',desc:'打つ腕をしっかり曲げて畳み、畳んだ腕全体を頭の横の上方へ上げ、前腕を頭に近づけて引き戻し、肘先はこれから落ちる軌道に向けて下を向ける。体はわずかに起き上がって溜める。反対の手で顎を守る（あるいは相手の肩や背中を押さえる）。肝心なのは前腕を終始畳んだままにすること。上げるのは畳んだ腕であり、手を頭上へ振り上げるのではない。腕を開けば、打ち下ろしは遅く弱い振り回しになる。'},
+  {title:'沈み込んで肘先を背骨へ打ち下ろす',desc:'全身を鋭く沈める。膝を曲げ、腰を落とし、体重を乗せ、畳んだ腕を体に運ばれるように上から下へ落とし、肘先（Hiji）を相手の背骨（Sebone）に打ち下ろす。軌道は垂直の落下であり、肘打ち上げの垂直の打ち上げと対になる。一つは上へ、これは下へ。横肘打ちが横方向を受け持ち、三つの技で肘の三方向がそろう。力は落ちる体重から生まれ、肩を振り下ろすことからではない。当たる瞬間に全身を引き締める。'},
+  {title:'残心・肘を戻してガード',desc:'打ち終わったら肘をすぐに引き戻して顔を守り、構えへ戻る。この技は動作が大きく戻りも遅い。相手を倒しきれなければ、反撃は開いた胸へまっすぐ来る。肘を低い位置に残せば、次の攻撃が入ってくる。'}],
+  apply:'接近戦で肘を打ち下ろす。相手が打撃で前かがみになったとき、組み付きで引き下げられたとき、背中がさらされたとき、畳んだ肘を高く上げ、全身を沈めて肘先を相手の背骨（Sebone）へ打ち下ろす。本ではこの技を下段に分類する。狙うのは立った相手ではなく、前かがみになった相手の背中である。肘先に落ちる体重が加わり、三つの肘技の中で最も重い一撃になる。ただし肘を上げる動作は大きく遅いため、相手が前かがみになるか制圧されるまで待って使う。',
+  tips:['打撃面は肘先であり、前腕は終始畳んだままにする。腕を開いて頭上で大きく振り回せば遅く弱くなり、胸もさらす。','力は体重を沈めることから生まれる。肘を上げて溜め、全身を落として打ち下ろす。肩だけで肘を振り下ろさない。','相手が前かがみになるか引き下げられ、背骨がさらされるまで待つ。立った相手に肘を上げれば胸を差し出すだけである。ゲームでは N キー（下段判定、間合いは最も短く出だしは最も遅いが威力は大きい。接近戦の重い一撃、受けの後の反撃に使う）。']},
 uke:{name:'上段受け',steps:[
   {title:'構え',desc:'標準的な組手の構え。'},
   {title:'受けを上げる',desc:'前腕を頭の上へ上げる。頭蓋から拳一つの距離を保つ。反対の手は引き手として腰へ引き、重心を少し沈める。'},
@@ -1714,9 +1757,9 @@ function tryHit(att,def){
    think: 思考间隔(秒,越小反应越快); block: 格挡概率; blockLow: 残血格挡概率
    dodge: 闪避概率; atkP: 进入攻击范围时出招概率; atkCd: 出招后冷却(秒); pool: 出招池 */
 const DIFFS={
-  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage']},
-  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage','jodan']},
-  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','seiken','jodanzuki','jodanzuki','ago','ago','shita','shita','uraken','uraken','sayu','hizo','mawashi','hiji','hijiage','jodan','jodan']},
+  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi']},
+  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','jodan']},
+  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','seiken','jodanzuki','jodanzuki','ago','ago','shita','shita','uraken','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','jodan','jodan']},
 };
 let aiDiff='normal', pickerOpen=false;
 function diffLabel(){ const d=DIFFS[aiDiff]; return LANG==='zh'?d.label:(LANG==='ja'?d.labelJa:d.labelEn); }
@@ -2079,7 +2122,7 @@ function dojoReplayPose(t){
 /* ================= 输入 ================= */
 const keys={left:false,right:false,up:false,down:false,block:false};
 const KEYMAP={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Space:'block'};
-const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken',KeyP:'jodanzuki',BracketLeft:'ago',BracketRight:'shita',Backslash:'uraken',Semicolon:'sayu',Quote:'hizo',Comma:'mawashi',Period:'hiji',Slash:'hijiage'}; // v0.46: .=横肘打 /=上提肘打
+const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken',KeyP:'jodanzuki',BracketLeft:'ago',BracketRight:'shita',Backslash:'uraken',Semicolon:'sayu',Quote:'hizo',Comma:'mawashi',Period:'hiji',Slash:'hijiage',KeyN:'hijioroshi'}; // v0.47: .=横肘打 /=上提肘打 N=下砸肘打
 window.addEventListener('keydown',e=>{
   if(KEYMAP[e.code]||ATKMAP[e.code]) e.preventDefault();
   if(e.repeat) return;
