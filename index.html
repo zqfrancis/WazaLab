@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.47">
+<meta name="wazalab-version" content="0.48">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.47</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.48</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -942,25 +942,26 @@ const TECHNIQUES=[
   atk:{zone:'low',damage:14,range:68,win:[2,0.10,1.0]},
 },
 {
-  id:'uke', cn:'格挡', jp:'上段受け', roma:'Jodan Uke',
+  id:'uke', cn:'上段受', jp:'上段受け', roma:'Jodan Uke',
   stats:{速度:4,距离:1,威力:1},
   vocab:[
-    {t:'Jodan Uke / rising block',c:'上段受け · 上段格挡'},
-    {t:'Hikite / pulling hand',c:'引手 · 收手回腰'},
-    {t:'Wan / forearm',c:'腕 · 前臂'},
-    {t:'Hanmi / half-facing stance',c:'半身 · 半身姿势'},
+    {t:'Jodan / upper level',c:'上段 · 头部高度（防守区域）'},
+    {t:'Uke / block, receive',c:'受け · 受（格挡）'},
+    {t:'Nodo / throat',c:'喉 · 咽喉（反击目标）'},
+    {t:'Te kubi / wrist',c:'手首 · 手腕（被抓处）'},
+    {t:'Hikite / pulling hand',c:'引手 · 收手回腰蓄势'},
   ],
-  apply:{zh:'防住对手打向头部的高段攻击（拳、掌或高踢）。格挡的同时另一手已在腰间蓄势，拨开来拳的瞬间立刻反击——先防后攻，是组手的基本节奏。'},
+  apply:{zh:'防住打向头部的高段攻击（拳、掌或高踢）：前臂斜上举到头顶上方，像屋顶的斜面把来拳拨开滑走——书里强调手臂要斜上挡、忌直上，垂直举臂等于用骨头硬顶，力量全吃在自己手臂上。挡的同时转腰借力，另一手已在腰间蓄势，拨开的瞬间立刻反打对方咽喉（Nodo）。这一技还能解单手抓腕：对方单手抓住你手腕时，斜上举臂转腰，把抓握顶开滑脱，既挣脱又反击。'},
   steps:[
-    {jp:'構え',cn:'构え',desc:'标准组手构え。'},
-    {img:'assets/uke-1.jpg',jp:'受け',cn:'举臂格挡',desc:'前臂上举护住头部上方，手臂与头部保持一拳距离；另一手收回腰间作引手，重心略下沉。'},
-    {img:'assets/uke-2.jpg',jp:'保持',cn:'格挡保持',desc:'格挡不是硬顶——用前臂外侧将对方攻击「拨开」。保持姿势，等待反击时机。'},
-    {img:'assets/uke-3.jpg',jp:'残心',cn:'残心·收势',desc:'防反一体：格挡成功后立刻反击，再回构え。'},
+    {jp:'構え',cn:'构え',desc:'标准组手构え，双拳护住面部与胸口。上段受防的是头部：先看清来拳的高度和方向，头不要后仰躲——躲只会让下一击追上来，斜上挡才是把攻击真正处理掉。'},
+    {img:'assets/jodanuke-1.svg',jp:'上段受け',cn:'斜上挡·转腰借力',desc:'前臂斜上举到头顶上方，前臂与地面成斜面，像屋顶一样罩住头顶，与头部保持一拳距离；同时转腰借力，身体转成半身，把来拳的力量顺斜面滑开。书里强调：手臂斜上挡、忌直上——垂直举臂是硬顶，斜面才是拨开。另一手收回腰间作引手蓄势。'},
+    {img:'assets/jodanuke-2.svg',jp:'受け·反撃',cn:'拨开来拳·反打咽喉',desc:'用前臂外侧把对方攻击拨开滑走，不要用手掌去抓。拨开的瞬间，引手那一侧立刻反击——书里给的反击目标是咽喉（Nodo）：对方出拳时下巴抬起、咽喉正露在格挡臂下方。防反一体，挡和打之间不要停顿。'},
+    {img:'assets/jodanuke-3.svg',jp:'残心',cn:'残心·收势护头',desc:'反击后立刻收回构え，双拳重新护住面部。若是解单手抓腕：斜上举臂转腰顶开抓握后，顺势把被抓的手抽回护头。只防不攻会被压制，挡完停在原地同样危险。'},
   ],
-  tips:['游戏里按住 S（或「防」按钮）就是格挡，可减免大部分伤害。','不要用手掌去抓，用前臂骨外侧接触。','格挡后立刻反击——只防不攻会被压制。'],
+  tips:['手臂斜上挡、忌直上：前臂成斜面像屋顶，把来拳滑开；垂直举臂是硬顶，力量全吃在自己手臂上。','挡要转腰借力：身体转半身带臂上举，不要只用肩膀把手臂抬起来。','拨开瞬间反打咽喉，防反一体不停顿；被单手抓腕时斜上举臂转腰也能解脱。','游戏里按住 S（或「防」按钮）就是上段受，可减免大部分伤害；格挡后立刻反击。'],
   frames:[
-    {dur:0.18,ease:'out',pose:P({hipY:94,torso:4,head:0,fSh:150,fEl:45,bSh:40,bEl:25,fHip:24,fKnee:20,fAnk:80,bHip:-22,bKnee:24,bAnk:80})},
-    {dur:0.60,ease:'linear',pose:P({hipY:94,torso:4,head:0,fSh:150,fEl:45,bSh:40,bEl:25,fHip:24,fKnee:20,fAnk:80,bHip:-22,bKnee:24,bAnk:80})},
+    {dur:0.14,ease:'io',pose:P({hipY:100,torso:-10,head:4,fSh:66,fEl:96,bSh:52,bEl:70,fHip:24,fKnee:20,fAnk:80,bHip:-22,bKnee:24,bAnk:80})},
+    {dur:0.60,ease:'linear',pose:P({hipY:94,torso:14,head:2,fSh:138,fEl:55,bSh:40,bEl:25,fHip:24,fKnee:20,fAnk:80,bHip:-22,bKnee:24,bAnk:80})},
   ],
   atk:null,
 },
@@ -968,7 +969,7 @@ const TECHNIQUES=[
 const TECH_BY_ID={}; for(const t of TECHNIQUES)TECH_BY_ID[t.id]=t;
 // 预计算攻击判定窗绝对时间
 for(const t of TECHNIQUES){ if(t.atk) t.atk.abs=resolveAtk(t.frames,t.atk.win); t.total=framesTotal(t.frames); }
-const BLOCK_POSE=TECH_BY_ID.uke.frames[1].pose;
+const BLOCK_POSE=TECH_BY_ID.uke.frames[1].pose; // v0.48: 上段受 T12 斜上挡转腰姿势(忌直上)
 
 /* ================= 三语（中/英/日） =================
    日文名(jp)与罗马音(roma)各语言下都保留,讲解文字三语切换 */
@@ -997,7 +998,7 @@ zh:{
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
   stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.47 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.48 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -1033,7 +1034,7 @@ en:{
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
   stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.47 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.48 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -1069,7 +1070,7 @@ ja:{
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
   stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.47 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.48 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -1193,13 +1194,13 @@ hijioroshi:{en:'Hiji Uchi Oroshi (Downward Elbow Strike)',steps:[
   {img:'assets/hijioroshi-3.svg',en:'Zanshin — Pull the Elbow Back to Guard',edesc:'Pull the elbow straight back to guard your face and settle back into kamae. This is a big motion with a slow recovery — if it does not drop them, their counter comes straight at your open chest. Leave the elbow hanging low and the next strike is already in.'}],
   apply:'A close-range downward elbow: when they have been bent over by a strike, pulled down in the clinch, or their back is exposed, raise the folded elbow high and sink your whole body, smashing the elbow tip down onto their spine (Sebone). The book classes this as a lower-level (gedan) technique: the target is not a standing opponent but the back of one who is bent over. Elbow tip plus falling body weight makes it the heaviest of the three elbow strikes — but raising the elbow is a big, slow wind-up, so wait until they are bent over or controlled before using it.',
   tips:['The elbow tip is the striking surface and the forearm stays folded throughout; opening the arm into a big overhead swing is slow and weak, and bares your chest.','Power comes from sinking your body weight: raise the elbow to load, then drop your whole body into the smash — never just swing the elbow down with the shoulder.','Wait until they are bent over or pulled down with the spine exposed; raising the elbow against a standing opponent just offers your chest.','In-game, press N (or the Down Elbow button): low-zone hit with the shortest range and slowest start but heavy damage — a clinch-range smash or a counter after blocking.']},
-uke:{en:'High Block',steps:[
-  {en:'Kamae',edesc:'Standard sparring stance.'},
-  {img:'assets/uke-1.jpg',en:'Raise the Block',edesc:'Raise the forearm above the head, keeping a fist\u2019s distance from the skull; pull the other hand to the hip as hikite and sink your weight slightly.'},
-  {img:'assets/uke-2.jpg',en:'Hold the Block',edesc:'Do not meet force head-on — deflect the attack with the outer forearm. Hold the posture and wait for your counter opening.'},
-  {img:'assets/uke-3.jpg',en:'Zanshin',edesc:'Block and counter as one: fire back the moment the block lands, then return to kamae.'}],
-  apply:'Block strikes aimed at the head (punches, palm strikes or high kicks). The pulling hand is already cocked at the hip — deflect the incoming attack and fire straight back. Block first, counter second: the basic rhythm of sparring.',
-  tips:['In-game, hold S (or the Block button) to block and cut most damage.','Deflect with the outer forearm bone, do not grab with the palm.','Counter right after the block — blocking without attacking gets you pressured.']},
+uke:{en:'Jodan Uke (High Block)',steps:[
+  {en:'Kamae',edesc:'Standard sparring stance, fists guarding face and chest. The high block defends the head: read the height and line of the incoming strike first, and do not lean your head back to dodge \u2014 dodging only invites the next strike to chase you; the diagonal block is what actually deals with the attack.'},
+  {img:'assets/jodanuke-1.svg',en:'Block Diagonally Upward, Turn the Waist',edesc:'Raise the forearm diagonally above your head so it forms a slanted surface like a roof over your skull, a fist\u2019s distance from your head; turn your waist into hanmi at the same time so the incoming punch slides off the slope. The book stresses: block diagonally upward, never straight up \u2014 a vertical arm meets force head-on, a slanted one deflects it. The other hand pulls back to the hip as hikite, loaded to counter.'},
+  {img:'assets/jodanuke-2.svg',en:'Deflect and Counter to the Throat',edesc:'Deflect their attack with the outer forearm and let it slide away; do not grab with the palm. The instant it is deflected, fire the hikite side straight back \u2014 the book\u2019s counter target is the throat (Nodo): as they punch, their chin lifts and the throat sits exposed right under your blocking arm. Block and counter as one, with no pause between them.'},
+  {img:'assets/jodanuke-3.svg',en:'Zanshin \u2014 Recover and Guard',edesc:'Recover to kamae right after the counter, both fists guarding your face again. If you used it to break a one-handed wrist grip, raise the arm diagonally with a waist turn to prise the grip open, then pull the freed hand back to guard. Blocking without attacking gets you pressured, and freezing after the block is just as dangerous.'}],
+  apply:'Defend against high-level attacks aimed at the head (punches, palm strikes or high kicks): raise the forearm diagonally above your head like the slope of a roof and let the incoming strike slide off \u2014 the book stresses blocking diagonally upward, never straight up, because a vertical arm takes the full force on your own bone. Turn your waist into the block while the other hand loads at the hip, and the instant the attack is deflected, counter to their throat (Nodo). It also breaks a one-handed wrist grip: raise the arm diagonally with a waist turn to prise the grip open as you counter.',
+  tips:['Block diagonally upward, never straight up: the forearm is a slanted roof that slides the punch away; a vertical arm just takes the force.','Turn the waist into the block: rotate into hanmi to carry the arm up, never just lift it with the shoulder.','Counter to the throat the instant you deflect, block and counter as one; the same diagonal rise with a waist turn also breaks a one-handed wrist grip.','In-game, hold S (or the Block button) for the high block to cut most damage, then counter right away.']},
 };
 const TECH_JA={
 jodan:{name:'上段回し蹴り',steps:[
@@ -1312,12 +1313,12 @@ hijioroshi:{name:'肘打ち下ろし',steps:[
   apply:'接近戦で肘を打ち下ろす。相手が打撃で前かがみになったとき、組み付きで引き下げられたとき、背中がさらされたとき、畳んだ肘を高く上げ、全身を沈めて肘先を相手の背骨（Sebone）へ打ち下ろす。本ではこの技を下段に分類する。狙うのは立った相手ではなく、前かがみになった相手の背中である。肘先に落ちる体重が加わり、三つの肘技の中で最も重い一撃になる。ただし肘を上げる動作は大きく遅いため、相手が前かがみになるか制圧されるまで待って使う。',
   tips:['打撃面は肘先であり、前腕は終始畳んだままにする。腕を開いて頭上で大きく振り回せば遅く弱くなり、胸もさらす。','力は体重を沈めることから生まれる。肘を上げて溜め、全身を落として打ち下ろす。肩だけで肘を振り下ろさない。','相手が前かがみになるか引き下げられ、背骨がさらされるまで待つ。立った相手に肘を上げれば胸を差し出すだけである。ゲームでは N キー（下段判定、間合いは最も短く出だしは最も遅いが威力は大きい。接近戦の重い一撃、受けの後の反撃に使う）。']},
 uke:{name:'上段受け',steps:[
-  {title:'構え',desc:'標準的な組手の構え。'},
-  {title:'受けを上げる',desc:'前腕を頭の上へ上げる。頭蓋から拳一つの距離を保つ。反対の手は引き手として腰へ引き、重心を少し沈める。'},
-  {title:'受けを保つ',desc:'力とまともにぶつからず、前腕の外側で相手の攻撃を逸らす。姿勢を保ち、反撃の機会を待つ。'},
-  {title:'残心',desc:'受けと反撃は一体。受けが決まった瞬間に反撃し、構えに戻る。'}],
-  apply:'頭部を狙う攻撃（突き、掌底、高段蹴り）を受け止める。引き手はすでに腰で構えている――攻撃を逸らした瞬間にまっすぐ反撃する。まず受けて、それから攻める。これが組手の基本リズム。',
-  tips:['ゲームでは S キー（または「防御」ボタン）を長押しすると受けられ、大部分のダメージを軽減できる。','掌で掴まず、前腕の骨の外側で逸らす。','受けた直後に反撃する――受けるだけで攻めないと、押し切られる。']},
+  {title:'構え',desc:'標準的な組手の構え。両拳で顔と胸をガードする。上段受けは頭部を守る技である。まず来る攻撃の高さと軌道を見極め、頭を後ろへ反らして避けない。避けるだけでは次の攻撃に追われる。斜めに受けることで初めて攻撃を処理できる。'},
+  {title:'斜めに受け、腰を返す',desc:'前腕を頭の上へ斜めに上げ、屋根のような斜面を作って頭頂を覆う。頭からは拳一つの距離を保つ。同時に腰を返して半身になり、来る突きを斜面に沿って滑らせる。本の強調する要点は、腕は斜め上に受け、真上に上げてはならないということである。垂直の腕は力とまともにぶつかり、斜面は力を逸らす。反対の手は引き手として腰へ引き、反撃に備える。'},
+  {title:'逸らして喉へ反撃',desc:'前腕の外側で相手の攻撃を逸らして滑らせ、掌で掴まない。逸らした瞬間に、引き手側をまっすぐ反撃する。本の示す反撃の狙いは喉（Nodo）である。相手が突くとき顎が上がり、喉は受ける腕のすぐ下にさらされている。受けと反撃は一体であり、その間に止まらない。'},
+  {title:'残心・構えに戻る',desc:'反撃の後はすぐに構えへ戻り、両拳で再び顔を守る。片手の手首掴みを解くために使った場合は、腰を返しながら腕を斜めに上げて掴みをこじ開け、自由になった手をガードへ引き戻す。受けるだけで攻めなければ押し切られ、受けた後に止まるのも同じく危険である。'}],
+  apply:'頭部を狙う上段の攻撃（突き、掌底、高段蹴り）を受ける。前腕を頭の上へ斜めに上げ、屋根の斜面のように来る攻撃を滑らせる。本は、腕は斜め上に受け、真上に上げてはならないと強調する。垂直の腕は力を自分の骨でそのまま受けることになる。腰を返して受けながら反対の手を腰で構え、攻撃を逸らした瞬間に相手の喉（Nodo）へ反撃する。片手で手首を掴まれた場合の解きにもなる。腰を返しながら腕を斜めに上げ、掴みをこじ開けると同時に反撃する。',
+  tips:['腕は斜め上に受け、真上に上げない。前腕は斜面の屋根であり突きを滑らせる。垂直の腕は力をそのまま受ける。','受けには腰を返す。半身になって腕を運び、肩だけで腕を持ち上げない。','逸らした瞬間に喉へ反撃し、受けと反撃を一体にする。ゲームでは S キー（または防御ボタン）を長押しすると上段受けになり、大部分のダメージを軽減できる。受けた直後に反撃する。']},
 };
 const STATLBL={zh:{速度:'速度',距离:'距离',威力:'威力'},en:{速度:'Speed',距离:'Range',威力:'Power'},ja:{速度:'スピード',距离:'間合い',威力:'威力'}};
 function techName(t){return LANG==='zh'?t.cn:(LANG==='ja'?TECH_JA[t.id].name:TECH_EN[t.id].en);}
