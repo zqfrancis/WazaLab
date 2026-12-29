@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.50">
+<meta name="wazalab-version" content="0.51">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -161,7 +161,7 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
     box-shadow:0 4px 14px rgba(0,0,0,.55);pointer-events:none;
   }
   #joystick.active #joyknob{background:radial-gradient(circle at 35% 30%, #ff8a90, var(--red));}
-  .actions{display:grid;grid-template-columns:repeat(10,1fr); /* v0.50: 19 个按钮两行(10+9) */gap:8px;flex:1 1 auto;min-width:0;}
+  .actions{display:grid;grid-template-columns:repeat(10,1fr); /* v0.51: 20 个按钮两行(10+10) */gap:8px;flex:1 1 auto;min-width:0;}
   .actions .tbtn{width:100%;height:60px;border-radius:14px;flex-direction:column;}
   .tbtn{
     width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.50</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.51</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -392,6 +392,7 @@ body[data-mode="demo"] #demoHint{display:block;}
       <span><b>防御</b> <kbd>Space</kbd>（按住）</span>
       <span><b>外受</b> <kbd>B</kbd>（按住，防中段）</span>
       <span><b>内受</b> <kbd>V</kbd>（按住，防中段·锁肘）</span>
+      <span><b>下段払</b> <kbd>C</kbd>（按住，防下段）</span>
       <span><b>前踢</b> <kbd>J</kbd></span>
       <span><b>中段回旋踢</b> <kbd>K</kbd></span>
       <span><b>高段回旋踢</b> <kbd>L</kbd></span>
@@ -417,6 +418,7 @@ body[data-mode="demo"] #demoHint{display:block;}
         <button class="tbtn" data-k="block"><span class="tlbl">防</span><small class="tsub">防御</small></button>
         <button class="tbtn" data-k="sotoblock"><span class="tlbl">外受</span><small>B</small></button>
         <button class="tbtn" data-k="uchiblock"><span class="tlbl">内受</span><small>V</small></button>
+        <button class="tbtn" data-k="gedanblock"><span class="tlbl">下段払</span><small>C</small></button>
         <button class="tbtn atk" data-k="mae"><span class="tlbl">前踢</span><small>J</small></button>
         <button class="tbtn atk" data-k="chudan"><span class="tlbl">中段踢</span><small>K</small></button>
         <button class="tbtn atk" data-k="jodan"><span class="tlbl">高段踢</span><small>L</small></button>
@@ -1019,13 +1021,38 @@ const TECHNIQUES=[
   ],
   atk:null, blockZone:'mid',
 },
+{
+// v0.51: 下段払 T15(受技第四技,下段)——向下扫挡护裆/腿,可解单手抓腕;三受转腰带圆弧,最后一刻转直扫下
+  id:'gedanbarai', cn:'下段払', jp:'下段払い', roma:'Gedan Barai',
+  stats:{速度:4,距离:1,威力:1},
+  vocab:[
+    {t:'Gedan / lower level',c:'下段 · 腰以下（防守区域）'},
+    {t:'Barai / sweep',c:'払い · 扫开（不是硬挡）'},
+    {t:'Kinteki / groin',c:'金踢 · 裆部（护住要害）'},
+    {t:'Te kubi / wrist',c:'手首 · 手腕（解抓腕处）'},
+    {t:'Kobo Ittai / attack and defense as one',c:'攻防一体 · 挡即是攻'},
+  ],
+  apply:{zh:'防住打向腰以下的下段攻击（下段踢、扫踢、低位拳）：前臂从胸前向下大幅扫过身体前方，像扫帚一样把来袭扫向外下方，护住裆部和大腿——「払」是扫开，不是硬挡：不要把手臂停在裆前等着挨踢，要主动扫出去把对方的腿或拳拨离中线。书里三受（外受/内受/下段払）先转腰带出圆弧、最后一刻转直送出，除内受外做挡都要转腰借力，下段払也一样：转腰带臂扫下，扫的那一下本身就带攻击性，这叫「攻防一体」（Kobo Ittai）。这一技还能解单手抓腕：对方单手抓住你手腕时，向下扫臂转腰，把抓握扫脱，既挣脱又拉开距离。'},
+  steps:[
+    {jp:'構え',cn:'构え',desc:'标准组手构え，双拳护住面部与胸口。下段払防的是腰以下：先看清来袭打下段（腿/裆）还是中上段——打头用上段受，打躯干用外受/内受，打下段才用下段払。眼睛盯着对方上半身判断，不要低头看脚，低头就把头送出去了。'},
+    {img:'assets/gedanbarai-1.svg',jp:'下段払い',cn:'转腰带弧·向下扫挡',desc:'格挡臂先收到胸前对侧蓄势，转腰借力，前臂向下大幅扫过身体前方，扫到前腿外侧上方停住，拳在膝盖上方、手臂接近伸直，把裆部和大腿整片罩住。书里强调三受先转腰带圆弧、最后一刻转直送：圆弧蓄势借力，最后转直扫下的那一下才是把来袭拨开的力。只用手臂往下拍又慢又弱。另一手收回腰间作引手蓄势。'},
+    {img:'assets/gedanbarai-2.svg',jp:'払い·反撃',cn:'扫开来袭·解抓腕反击',desc:'用前臂外侧把对方下段攻击扫向外下方滑开，不要用手掌去抓腿。扫开的瞬间对方重心被带偏、站姿打开，引手立刻逆突打躯干，或顺势前踢反击。若是被单手抓腕：向下扫臂同时转腰，把对方的抓握沿手臂扫脱，挣脱后立刻拉开距离重新构え。攻防一体，扫和打之间不要停顿。'},
+    {img:'assets/gedanbarai-3.svg',jp:'残心',cn:'残心·收势护体',desc:'反击后立刻收回构え，双拳重新护住面部与胸口。下段払扫完手臂停在低处、头部一侧打开，对方的第二击（尤其是上段拳）正对着这个空当来——下段払最忌扫完不收。扫开拉开距离后马上把手抬回来，挡完不收，下一击就进来了。'},
+  ],
+  tips:['「払」是扫开不是硬挡：前臂向下大幅扫过身前把来袭拨离中线，不要停在裆前等着挨踢。','转腰带圆弧、最后一刻转直扫下：除内受外做挡都要转腰借力，只用手臂下拍又慢又弱。','扫开瞬间对方重心被带偏，接逆突反击；被单手抓腕时向下扫臂转腰也能解脱。','游戏里按住 C（或「下段払」按钮）是下段払，专防下段：挡对段位只吃 1 点芯片伤害，还能把对方扫开拉开距离。'],
+  frames:[
+    {dur:0.14,ease:'io',pose:P({hipY:100,torso:-14,head:4,fSh:95,fEl:110,fSwing:0.05,bSh:52,bEl:70,fHip:24,fKnee:20,fAnk:80,bHip:-22,bKnee:24,bAnk:80})},
+    {dur:0.60,ease:'linear',pose:P({hipY:102,torso:16,head:2,fSh:18,fEl:12,fSwing:0.30,bSh:40,bEl:25,fHip:24,fKnee:20,fAnk:80,bHip:-22,bKnee:24,bAnk:80})},
+  ],
+  atk:null, blockZone:'low',
+},
 ];
 const TECH_BY_ID={}; for(const t of TECHNIQUES)TECH_BY_ID[t.id]=t;
 // 预计算攻击判定窗绝对时间
 for(const t of TECHNIQUES){ if(t.atk) t.atk.abs=resolveAtk(t.frames,t.atk.win); t.total=framesTotal(t.frames); }
 const BLOCK_POSE=TECH_BY_ID.uke.frames[1].pose; // v0.48: 上段受 T12 斜上挡转腰姿势(忌直上)
-const BLOCK_POSES={block:BLOCK_POSE,sotoblock:TECH_BY_ID.sotouke.frames[1].pose,uchiblock:TECH_BY_ID.uchiuke.frames[1].pose}; // v0.50: 外受/内受中段格挡姿势
-const BLOCK_TECH={block:'uke',sotoblock:'sotouke',uchiblock:'uchiuke'};
+const BLOCK_POSES={block:BLOCK_POSE,sotoblock:TECH_BY_ID.sotouke.frames[1].pose,uchiblock:TECH_BY_ID.uchiuke.frames[1].pose,gedanblock:TECH_BY_ID.gedanbarai.frames[1].pose}; // v0.51: 外受/内受防中段,下段払防下段
+const BLOCK_TECH={block:'uke',sotoblock:'sotouke',uchiblock:'uchiuke',gedanblock:'gedanbarai'};
 
 /* ================= 三语（中/英/日） =================
    日文名(jp)与罗马音(roma)各语言下都保留,讲解文字三语切换 */
@@ -1042,20 +1069,20 @@ zh:{
   diffTitle:'选择 AI 难度', diffSub:'开始对战前，先选一位对手',
   diffs:{easy:{name:'🐣 简单',desc:'反应慢，出手少，适合新手练招'},normal:{name:'🥋 普通',desc:'攻守平衡，和之前一样的对手'},hard:{name:'🔥 困难',desc:'反应快，格挡多，出手狠'}},
   hintHTML:'<span><b>移动</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span>'
-    +'<span><b>防御</b> <kbd>Space</kbd>（按住，防高段）</span><span><b>外受</b> <kbd>B</kbd>（按住，防中段）</span><span><b>内受</b> <kbd>V</kbd>（按住，防中段·锁肘）</span>'
+    +'<span><b>防御</b> <kbd>Space</kbd>（按住，防高段）</span><span><b>外受</b> <kbd>B</kbd>（按住，防中段）</span><span><b>内受</b> <kbd>V</kbd>（按住，防中段·锁肘）</span><span><b>下段払</b> <kbd>C</kbd>（按住，防下段）</span>'
     +'<span><b>闪避</b> 纵移（<kbd>W</kbd>/<kbd>S</kbd>）拉开前后距离</span>'
     +'<span><b>绕后</b> 绕到身后逼其转身</span>'
     +'<span><b>前踢</b> <kbd>J</kbd></span><span><b>中段回旋踢</b> <kbd>K</kbd></span>'
     +'<span><b>高段回旋踢</b> <kbd>L</kbd></span><span><b>下段扫踢</b> <kbd>U</kbd></span>'
     +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span><span><b>正拳上段突</b> <kbd>P</kbd></span><span><b>正拳顎打</b> <kbd>[</kbd></span><span><b>下突</b> <kbd>]</kbd></span><span><b>里拳正面打</b> <kbd>\\</kbd></span><span><b>里拳左右打</b> <kbd>;</kbd></span><span><b>里拳脾脏打</b> <kbd>\'</kbd></span><span><b>里拳回打</b> <kbd>,</kbd></span><span><b>横肘打</b> <kbd>.</kbd></span><span><b>上提肘打</b> <kbd>/</kbd></span><span><b>下砸肘打</b> <kbd>N</kbd></span>',
-  touch:{block:['防','防御'],sotoblock:'外受',uchiblock:'内受',mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳',sayu:'左右打',hizo:'脾脏打',mawashi:'回打',hiji:'横肘',hijiage:'上提肘',hijioroshi:'下砸肘'},
+  touch:{block:['防','防御'],sotoblock:'外受',uchiblock:'内受',gedanblock:'下段払',mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳',sayu:'左右打',hizo:'脾脏打',mawashi:'回打',hiji:'横肘',hijiage:'上提肘',hijioroshi:'下砸肘'},
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
   stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.50 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
-  blocked:'防住了!', dodged:'闪避!', lockElbow:'锁肘!', combo:n=>`${n} 连击！`, winTitle:'勝!',
+  footer:['WazaLab v0.51 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  blocked:'防住了!', dodged:'闪避!', lockElbow:'锁肘!', sweepAway:'扫开了!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
   roundAnn:n=>`第 ${n} 回合`, fightAnn:'開始！', timeUp:'時間切れ！',
@@ -1078,20 +1105,20 @@ en:{
   diffTitle:'Choose AI Difficulty', diffSub:'Pick your opponent before the match',
   diffs:{easy:{name:'🐣 Easy',desc:'Slow reactions, fewer attacks — great for learning'},normal:{name:'🥋 Normal',desc:'Balanced offense and defense, same as before'},hard:{name:'🔥 Hard',desc:'Fast reactions, blocks often, hits hard'}},
   hintHTML:'<span><b>Move</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span>'
-    +'<span><b>Block</b> <kbd>Space</kbd> (hold, vs high)</span><span><b>Soto Uke</b> <kbd>B</kbd> (hold, vs mid)</span><span><b>Uchi Uke</b> <kbd>V</kbd> (hold, vs mid, locks elbow)</span>'
+    +'<span><b>Block</b> <kbd>Space</kbd> (hold, vs high)</span><span><b>Soto Uke</b> <kbd>B</kbd> (hold, vs mid)</span><span><b>Uchi Uke</b> <kbd>V</kbd> (hold, vs mid, locks elbow)</span><span><b>Gedan Barai</b> <kbd>C</kbd> (hold, vs low)</span>'
     +'<span><b>Dodge</b> step in depth (<kbd>W</kbd>/<kbd>S</kbd>)</span>'
     +'<span><b>Circle</b> get behind to force a turn</span>'
     +'<span><b>Front kick</b> <kbd>J</kbd></span><span><b>Mid roundhouse</b> <kbd>K</kbd></span>'
     +'<span><b>High roundhouse</b> <kbd>L</kbd></span><span><b>Low kick</b> <kbd>U</kbd></span>'
     +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span><span><b>Seiken jodan</b> <kbd>P</kbd></span><span><b>Ago uchi</b> <kbd>[</kbd></span><span><b>Shita zuki</b> <kbd>]</kbd></span><span><b>Uraken</b> <kbd>\\</kbd></span><span><b>Sayu uraken</b> <kbd>;</kbd></span><span><b>Hizo uraken</b> <kbd>\'</kbd></span><span><b>Mawashi uraken</b> <kbd>,</kbd></span><span><b>Yoko hiji</b> <kbd>.</kbd></span><span><b>Rising elbow</b> <kbd>/</kbd></span><span><b>Downward elbow</b> <kbd>N</kbd></span>',
-  touch:{block:['Block','hold'],sotoblock:'Soto',uchiblock:'Uchi',mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken',sayu:'Sayu',hizo:'Hizo',mawashi:'Mawashi',hiji:'Elbow',hijiage:'Rising Elbow',hijioroshi:'Down Elbow'},
+  touch:{block:['Block','hold'],sotoblock:'Soto',uchiblock:'Uchi',gedanblock:'Gedan',mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken',sayu:'Sayu',hizo:'Hizo',mawashi:'Mawashi',hiji:'Elbow',hijiage:'Rising Elbow',hijioroshi:'Down Elbow'},
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
   stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.50 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
-  blocked:'Blocked!', dodged:'Dodged!', lockElbow:'Elbow locked!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
+  footer:['WazaLab v0.51 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  blocked:'Blocked!', dodged:'Dodged!', lockElbow:'Elbow locked!', sweepAway:'Swept away!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
   roundAnn:n=>`ROUND ${n}`, fightAnn:'FIGHT!', timeUp:"TIME'S UP!",
@@ -1114,20 +1141,20 @@ ja:{
   diffTitle:'AI の難易度を選択', diffSub:'試合の前に相手を選んでください',
   diffs:{easy:{name:'🐣 簡単',desc:'反応が遅く技も少なめ、技の練習に最適'},normal:{name:'🥋 普通',desc:'攻守のバランスが取れた相手'},hard:{name:'🔥 難しい',desc:'反応が速く、よく受け、強く攻めてくる'}},
   hintHTML:'<span><b>移動</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></span>'
-    +'<span><b>受け</b> <kbd>Space</kbd>（長押し・上段）</span><span><b>外受け</b> <kbd>B</kbd>（長押し・中段）</span><span><b>内受け</b> <kbd>V</kbd>（長押し・中段・肘を制す）</span>'
+    +'<span><b>受け</b> <kbd>Space</kbd>（長押し・上段）</span><span><b>外受け</b> <kbd>B</kbd>（長押し・中段）</span><span><b>内受け</b> <kbd>V</kbd>（長押し・中段・肘を制す）</span><span><b>下段払い</b> <kbd>C</kbd>（長押し・下段）</span>'
     +'<span><b>回避</b> 奥行き移動（<kbd>W</kbd>/<kbd>S</kbd>）で間合いを取る</span>'
     +'<span><b>回り込み</b> 背後に回って相手を振り向かせる</span>'
     +'<span><b>前蹴り</b> <kbd>J</kbd></span><span><b>中段回し蹴り</b> <kbd>K</kbd></span>'
     +'<span><b>上段回し蹴り</b> <kbd>L</kbd></span><span><b>下段蹴り</b> <kbd>U</kbd></span>'
     +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span><span><b>正拳上段突き</b> <kbd>P</kbd></span><span><b>正拳顎打ち</b> <kbd>[</kbd></span><span><b>下突き</b> <kbd>]</kbd></span><span><b>裏拳正面打ち</b> <kbd>\\</kbd></span><span><b>裏拳左右打ち</b> <kbd>;</kbd></span><span><b>裏拳脾臓打ち</b> <kbd>\'</kbd></span><span><b>裏拳回し打ち</b> <kbd>,</kbd></span><span><b>横肘打ち</b> <kbd>.</kbd></span><span><b>肘打ち上げ</b> <kbd>/</kbd></span><span><b>肘打ち下ろし</b> <kbd>N</kbd></span>',
-  touch:{block:['防御','長押し'],sotoblock:'外受け',uchiblock:'内受け',mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳',sayu:'左右打ち',hizo:'脾臓打ち',mawashi:'回し打ち',hiji:'横肘打ち',hijiage:'肘打ち上げ',hijioroshi:'肘打ち下ろし'},
+  touch:{block:['防御','長押し'],sotoblock:'外受け',uchiblock:'内受け',gedanblock:'下段払い',mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳',sayu:'左右打ち',hizo:'脾臓打ち',mawashi:'回し打ち',hiji:'横肘打ち',hijiage:'肘打ち上げ',hijioroshi:'肘打ち下ろし'},
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
   stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.50 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
-  blocked:'受けた！', dodged:'回避！', lockElbow:'肘を制した！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
+  footer:['WazaLab v0.51 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  blocked:'受けた！', dodged:'回避！', lockElbow:'肘を制した！', sweepAway:'払った！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
   roundAnn:n=>`第 ${n} ラウンド`, fightAnn:'始め！', timeUp:'時間切れ！',
@@ -1271,6 +1298,13 @@ uchiuke:{en:'Uchi Uke (Inside Block)',steps:[
   {img:'assets/uchiuke-3.svg',en:'Zanshin \u2014 Recover and Guard',edesc:'Recover to kamae right after the counter, both fists guarding face and chest again. After uchi uke your forearm sits outside your body with the centreline open on one side, and their second strike \u2014 especially a high one \u2014 comes straight at that gap. Even with the elbow locked, do not linger: block without recovering and the next strike is already in.'}],
   apply:'Defend against middle-level attacks aimed at the torso (chudan punches and mid kicks): sweep the forearm out from inside your body and stand it vertical in front of your chest and abdomen to deflect the strike outward and cover your body \u2014 exactly the opposite direction of soto uke. The book\u2019s three blocks (soto, uchi and gedan barai) turn the waist to carry an arc and straighten at the last instant, but uchi uke is the exception: except for uchi uke, every block turns the waist for power. Uchi uke keeps the hips square and relies on the short inside-to-outside forearm sweep, which is quicker. As you deflect, press on their punching arm and lock their elbow (Hiji) so they cannot retract it, then counter with a reverse punch or elbow strike.',
   tips:['Inside to outside: sweep the forearm out from inside your body and stand it vertical, fist at shoulder height and elbow sunk by the ribs \u2014 the opposite direction of soto uke, so do not sweep the wrong way.','Of the three blocks, only uchi uke skips the waist turn: hips square to the front, power from the short forearm sweep; twisting for power makes it half a beat slower.','Press their arm and lock the elbow the instant you deflect, then counter while they cannot retract; blocking at the wrong height (uchi uke against the head) is no block at all.','In-game, hold V (or the Uchi button) for uchi uke against middle-zone attacks: matched to the zone it cuts chip damage to 1 and locks their elbow, freezing them for half a second so you can counter.']},
+gedanbarai:{en:'Gedan Barai (Low Sweep Block)',steps:[
+  {en:'Kamae',edesc:'Standard sparring stance, fists guarding face and chest. Gedan barai defends below the waist: first read whether the attack is aimed low (legs and groin) or at the middle and upper levels \u2014 block the head with the high block, the torso with soto or uchi uke, and only low attacks with gedan barai. Judge from their upper body and do not look down at their feet; dropping your head hands it to them.'},
+  {img:'assets/gedanbarai-1.svg',en:'Turn the Waist, Sweep Down',edesc:'Load the blocking arm across your chest, turn the waist for power, and sweep the forearm down in a big arc across the front of your body, finishing above your front thigh with the fist over the knee and the arm nearly straight, covering groin and thigh together. The book\u2019s three blocks first turn the waist to carry an arc and straighten at the last instant: the arc loads and borrows power, and the final straightening sweep is what actually deflects the attack. Slapping down with the arm alone is slow and weak. The other hand pulls back to the hip as hikite, loaded to counter.'},
+  {img:'assets/gedanbarai-2.svg',en:'Sweep It Away, Counter',edesc:'Sweep their low attack out and down with the outer forearm and let it slide away; do not grab the leg with your palm. The instant you sweep, their balance is pulled off line and their stance opens \u2014 fire the hikite reverse punch into the torso or follow with a front kick. If a single hand has grabbed your wrist, sweep the arm down while turning the waist to strip the grip off, then open the distance and reset. Block and counter as one, with no pause.'},
+  {img:'assets/gedanbarai-3.svg',en:'Zanshin \u2014 Recover and Guard',edesc:'Recover to kamae right after the counter, both fists guarding face and chest again. After gedan barai your arm sits low with your head open on one side, and their second strike \u2014 especially a high punch \u2014 comes straight at that gap. The worst gedan barai habit is sweeping without recovering: once you have swept and opened distance, bring the hand straight back up, or the next strike is already in.'}],
+  apply:'Defend against low attacks aimed below the waist (low kicks, sweeps and low punches): sweep the forearm down in a big arc across the front of your body like a broom, brushing the attack out and down to cover your groin and thighs. Barai means to sweep away, not to block hard \u2014 do not park your arm in front of your groin waiting to be kicked; sweep out actively and push their leg or fist off the centreline. The book\u2019s three blocks (soto, uchi and gedan barai) first turn the waist to carry an arc and straighten at the last instant, and except for uchi uke every block turns the waist for power, gedan barai included: the waist turn drives the downward sweep, and the sweep itself carries attack, which is Kobo Ittai, attack and defense as one. It also escapes a single wrist grab: sweep down while turning the waist to strip the grip off, escaping and opening distance at once.',
+  tips:['Barai is a sweep, not a hard block: sweep the forearm down across your front and push the attack off the centreline; do not park your arm in front of your groin waiting to be kicked.','Turn the waist to carry the arc and straighten into the downward sweep at the last instant; except for uchi uke, every block turns the waist for power \u2014 slapping down with the arm alone is slow and weak.','Counter the instant the sweep pulls their balance off line; against a single wrist grab, sweep down and turn the waist to strip the grip off.','In-game, hold C (or the Gedan button) for gedan barai against low-zone attacks: matched to the zone it cuts chip damage to 1 and sweeps them back to open distance.']},
 };
 const TECH_JA={
 jodan:{name:'上段回し蹴り',steps:[
@@ -1403,6 +1437,13 @@ uchiuke:{name:'内受け',steps:[
   {img:'assets/uchiuke-3.svg',title:'残心・構えに戻る',desc:'反撃の後はすぐに構えへ戻り、両拳で再び顔と胸を守る。内受けの後は前腕が体の外側にあり、正中線の片側が開いている。相手の二撃目、特に上段の攻撃はその隙へまっすぐ来る。肘を制しても長居は禁物である。受けた後に戻らなければ、次の攻撃が入ってくる。'}],
   apply:'胴体を狙う中段の攻撃（中段突き、中段蹴り）を受ける。前腕を体の内側から外へ振り出し、胸と腹の前に垂直に立てて攻撃を外へ逸らし、体を守る。外受けとは正反対の方向である。本の三つの受け（外受け・内受け・下段払い）は腰を回して円弧を描き最後の瞬間にまっすぐ返すが、内受けだけが例外である。内受けを除き、受けには腰を返す。内受けは腰を正面に向けたまま、内から外への短い前腕の振りで受けるため速い。逸らすと同時に相手の突いた腕を押さえて肘（Hiji）を制し、引けないうちに逆突きや肘打ちで反撃する。',
   tips:['内から外へ、前腕を体の内側から振り出して垂直に立て、拳は肩の高さ、肘は肋の横に沈める。外受けとは反対方向なので振り間違えない。三つの受けの中で内受けだけ腰を返さない。腰は正面に向け、力は前腕の短い振りから生まれる。腰をひねると半拍遅れる。','逸らした瞬間に相手の腕を押さえて肘を制し、引けないうちに反撃する。高さを間違えた受け（頭への攻撃を内受けで受ける）は受けていないのと同じである。','ゲームでは V キー（または内受けボタン）を長押しすると中段攻撃への内受けになる。段位が合えばチップダメージは1まで減り、相手の肘を制して半秒止めるので反撃できる。']},
+gedanbarai:{name:'下段払い',steps:[
+  {title:'構え',desc:'標準的な組手の構え。両拳で顔と胸をガードする。下段払いは腰から下を守る技である。まず攻撃が下段（脚・股）を狙うのか中段・上段を狙うのかを見極める。頭は上段受け、胴体は外受けか内受け、下段だけを下段払いで受ける。相手の上半身で判断し、足元を見下ろしてはならない。頭を下げれば頭を差し出すことになる。'},
+  {img:'assets/gedanbarai-1.svg',title:'腰を返して下へ払う',desc:'受ける腕を胸の前で反対側に構え、腰を返して力を借り、前腕を体の前を大きく下へ振り下ろす。前脚の太ももの上、拳は膝の上、腕はほぼ伸ばして止め、股と太ももをまとめて覆う。本の三つの受けはまず腰を回して円弧を描き、最後の瞬間にまっすぐ返す。円弧で蓄えて力を借り、最後にまっすぐ払う動きが攻撃を逸らす力になる。腕だけで叩き下ろすと遅くて弱い。もう一方の手は引き手として腰に引き、反撃に備える。'},
+  {img:'assets/gedanbarai-2.svg',title:'払って反撃する',desc:'前腕の外側で相手の下段攻撃を外下へ払って滑らせる。手のひらで脚を掴んではならない。払った瞬間、相手の重心は崩れて構えが開く。引き手の逆突きを胴体へ、あるいは前蹴りを続ける。片手で手首を掴まれたときは、腕を下へ払いながら腰を返して掴みを振りほどき、間合いを開いて構え直す。受けと反撃を一体にし、間を置かない。'},
+  {img:'assets/gedanbarai-3.svg',title:'残心・構えに戻る',desc:'反撃の後はすぐに構えへ戻り、両拳で再び顔と胸を守る。下段払いの後は腕が下にあり、頭の片側が開いている。相手の二撃目、特に上段の突きはその隙へまっすぐ来る。下段払いで最も悪いのは払った後に戻らないことである。払って間合いを開いたら、すぐに手を上げ戻す。戻らなければ次の攻撃が入ってくる。'}],
+  apply:'腰から下を狙う下段の攻撃（下段蹴り、払い蹴り、低い突き）を受ける。前腕を体の前を大きく下へ振り、箒のように攻撃を外下へ払って股と太ももを守る。払いとは払いのけることであり、硬く受けることではない。腕を股の前に置いて蹴られるのを待つのではなく、積極的に払い出して相手の脚や拳を正中線から外す。本の三つの受け（外受け・内受け・下段払い）はまず腰を回して円弧を描き最後の瞬間にまっすぐ返す。内受けを除き、受けには腰を返す。下段払いも同じで、腰の返しが下への払いを駆動し、払いそのものが攻撃性を持つ。これが攻防一体である。片手の手首掴みも解ける。下へ払いながら腰を返して掴みを振りほどき、逃げながら間合いを開く。',
+  tips:['払いは硬い受けではなく払いのけである。前腕を体の前を下へ大きく振り、攻撃を正中線から外す。腕を股の前に置いて蹴られるのを待たない。腰を回して円弧を描き、最後の瞬間にまっすぐ下へ払う。内受けを除き受けには腰を返す。腕だけで叩き下ろすと遅くて弱い。','払って相手の重心が崩れた瞬間に反撃する。片手で手首を掴まれたときは下へ払いながら腰を返して振りほどく。','ゲームでは C キー（または下段払いボタン）を長押しすると下段攻撃への下段払いになる。段位が合えばチップダメージは1まで減り、相手を払いのけて間合いを開く。']},
 };
 const STATLBL={zh:{速度:'速度',距离:'距离',威力:'威力'},en:{速度:'Speed',距离:'Range',威力:'Power'},ja:{速度:'スピード',距离:'間合い',威力:'威力'}};
 function techName(t){return LANG==='zh'?t.cn:(LANG==='ja'?TECH_JA[t.id].name:TECH_EN[t.id].en);}
@@ -1836,6 +1877,8 @@ function tryHit(att,def){
   spawnFloater(def.x-att.facing*10,zoneY-92,'-'+dmg,blocked?'#7cc4ff':'#ff6b5e',blocked?26:40); // 伤害数字
   // v0.50: 内受挡对中段=锁肘,攻击方冻住 0.5 秒抽不回手,给防守方反击窗口
   if(blockMatched&&def.blockType==='uchiblock'){ att.lockT=0.5; spawnFloater(att.x,zoneY-140,STR[LANG].lockElbow,'#7c3aed',30); }
+  // v0.51: 下段払挡对下段=扫开对方拉开距离(払=扫开,不是硬挡)
+  if(blockMatched&&def.blockType==='gedanblock'){ att.x-=att.facing*34; spawnFloater(att.x,zoneY-140,STR[LANG].sweepAway,'#0e7490',30); }
   freeze=blocked?0.06:0.13; shakeT=blocked?0.08:0.16;
   sfx(blocked?'block':'hit'); // v0.18 音效
   def.x+=att.facing*(blockMatched?4:(blocked?8:26));
@@ -1880,7 +1923,7 @@ function aiThink(dt){
   // 玩家正在攻击 → 有概率格挡
   if(player.state==='attack'&&player.tech&&dist<220&&Math.random()<(ai.hp<35?D.blockLow:D.block)){
     ai.aiMode='block'; ai.aiT=0.45+Math.random()*0.3;
-    ai.blockChoice=(player.tech.atk&&player.tech.atk.zone==='mid')?(Math.random()<0.5?'sotoblock':'uchiblock'):'block'; // v0.50: AI 防中段随机外受/内受,防高段上段受
+    ai.blockChoice=!player.tech.atk?'block':player.tech.atk.zone==='mid'?(Math.random()<0.5?'sotoblock':'uchiblock'):player.tech.atk.zone==='low'?'gedanblock':'block'; // v0.51: AI 按段位选格挡(高=上段受/中=外受或内受/低=下段払)
     setBlock(ai,true,ai.blockChoice); return;
   }
   if(ai.aiMode==='block'){ ai.aiT-=0.25; if(ai.aiT<=0){setBlock(ai,false);ai.aiMode='idle';} return; }
@@ -2211,8 +2254,8 @@ function dojoReplayPose(t){
 }
 
 /* ================= 输入 ================= */
-const keys={left:false,right:false,up:false,down:false,block:false,sotoblock:false,uchiblock:false};
-const KEYMAP={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Space:'block',KeyB:'sotoblock',KeyV:'uchiblock'}; // v0.50: B=外受 V=内受(按住,防中段)
+const keys={left:false,right:false,up:false,down:false,block:false,sotoblock:false,uchiblock:false,gedanblock:false};
+const KEYMAP={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Space:'block',KeyB:'sotoblock',KeyV:'uchiblock',KeyC:'gedanblock'}; // v0.51: B=外受 V=内受(防中段) C=下段払(防下段)
 const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken',KeyP:'jodanzuki',BracketLeft:'ago',BracketRight:'shita',Backslash:'uraken',Semicolon:'sayu',Quote:'hizo',Comma:'mawashi',Period:'hiji',Slash:'hijiage',KeyN:'hijioroshi'}; // v0.47: .=横肘打 /=上提肘打 N=下砸肘打
 window.addEventListener('keydown',e=>{
   if(KEYMAP[e.code]||ATKMAP[e.code]) e.preventDefault();
@@ -2489,7 +2532,7 @@ function frame(now){
         if(mode==='demo'||roundT>0){
       // 玩家
       if(!roundOver&&player.state!=='ko'){
-        if(keys.uchiblock) setBlock(player,true,'uchiblock'); else if(keys.sotoblock) setBlock(player,true,'sotoblock'); else if(keys.block) setBlock(player,true,'block'); else setBlock(player,false); // v0.50: V=内受
+        if(keys.gedanblock) setBlock(player,true,'gedanblock'); else if(keys.uchiblock) setBlock(player,true,'uchiblock'); else if(keys.sotoblock) setBlock(player,true,'sotoblock'); else if(keys.block) setBlock(player,true,'block'); else setBlock(player,false); // v0.51: C=下段払 V=内受
         if(player.state!=='attack'&&player.state!=='block'){
           player.moveDir=(keys.right?1:0)-(keys.left?1:0);
           const mvD=(keys.down?1:0)-(keys.up?1:0);
