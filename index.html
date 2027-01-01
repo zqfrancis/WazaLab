@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="wazalab-version" content="0.53">
+<meta name="wazalab-version" content="0.54">
 <script>
 // 版本自检:每次打开都对比服务器最新版,发现本地是旧缓存则自动硬刷新一次
 (function(){
@@ -161,7 +161,7 @@ body[data-mode="spar"] canvas#gl, body[data-mode="demo"] canvas#gl{border-radius
     box-shadow:0 4px 14px rgba(0,0,0,.55);pointer-events:none;
   }
   #joystick.active #joyknob{background:radial-gradient(circle at 35% 30%, #ff8a90, var(--red));}
-  .actions{display:grid;grid-template-columns:repeat(11,1fr); /* v0.53: 22 个按钮两行(11+11) */gap:8px;flex:1 1 auto;min-width:0;}
+  .actions{display:grid;grid-template-columns:repeat(12,1fr); /* v0.54: 23 个按钮两行(12+11) */gap:8px;flex:1 1 auto;min-width:0;}
   .actions .tbtn{width:100%;height:60px;border-radius:14px;flex-direction:column;}
   .tbtn{
     width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);
@@ -334,7 +334,7 @@ body[data-mode="demo"] #demoHint{display:block;}
   <div class="brand">
     <div class="logo">技</div>
     <div>
-      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.53</span></h1>
+      <h1>WazaLab <span id="brandSub" style="font-size:15px;font-weight:500;">空手道动作教学游戏</span><span class="demo">Demo v0.54</span></h1>
       <p id="brandTag">AxisMotion 出品 · 构えから残心まで、技をゲームで学ぶ</p>
     </div>
   </div>
@@ -411,6 +411,7 @@ body[data-mode="demo"] #demoHint{display:block;}
       <span><b>上提肘打</b> <kbd>/</kbd></span>
       <span><b>下砸肘打</b> <kbd>N</kbd></span>
       <span><b>手刀颜面打</b> <kbd>M</kbd></span>
+      <span><b>手刀锁骨下劈</b> <kbd>G</kbd></span>
     </div>
 
     <div id="touchpad">
@@ -439,6 +440,7 @@ body[data-mode="demo"] #demoHint{display:block;}
         <button class="tbtn atk" data-k="hijiage"><span class="tlbl">上提肘</span><small>/</small></button>
         <button class="tbtn atk" data-k="hijioroshi"><span class="tlbl">下砸肘</span><small>N</small></button>
         <button class="tbtn atk" data-k="shuto"><span class="tlbl">手刀</span><small>M</small></button>
+        <button class="tbtn atk" data-k="sakotsu"><span class="tlbl">劈锁骨</span><small>G</small></button>
       </div>
     </div>
   </div>
@@ -1103,6 +1105,34 @@ const TECHNIQUES=[
   ],
   atk:{zone:'high',damage:12,range:98,win:[2,0.10,1.0]},
 },
+{
+// v0.54: 手刀锁骨下劈 T18(手刀第二技)——趁对方垂手/手放低,举刀过头向下劈锁骨
+  id:'sakotsu', cn:'手刀锁骨下劈', jp:'手刀鎖骨打ち下ろし', roma:'Shuto Sakotsu Uchi Oroshi',
+  stats:{速度:3,距离:3,威力:4},
+  vocab:[
+    {t:'Shuto / knife hand',c:'手刀 · 手掌小指侧的刀刃'},
+    {t:'Sakotsu / collarbone',c:'鎖骨 · 锁骨（打击目标）'},
+    {t:'Uchi oroshi / downward strike',c:'打ち下ろし · 向下劈打'},
+    {t:'Kata / shoulder',c:'肩 · 锁骨连着肩，劈中整条手臂发麻'},
+    {t:'Koshi / waist, hips',c:'腰 · 沉身压体重发力'},
+  ],
+  apply:{zh:'趁对方垂手、手放低或刚出完招还没收回时，举起手刀从上向下劈他的锁骨（Sakotsu）。锁骨是横在胸口上方的一根细骨头，皮下就是它、没有肌肉垫着，手刀的刀刃劈上去，痛感直达肩膀，整条手臂都会发麻使不上劲——护头的手被这一劈打废，后面怎么打都行。颜面打是横砍、下劈是竖劈：举刀过头再劈下来，靠的不是手臂的力气，而是沉身把体重压进这一劈里，所以威力比横砍还大；代价是举手蓄势的动作大、距离也更近，对方手抬着护头时别硬劈，先等他垂手。'},
+  steps:[
+    {jp:'構え',cn:'构え·看对方的手',desc:'标准组手构え。这一技先看对方的手：他垂手、手放低、或者刚打完一招手还没收回来，锁骨就露出来了；他双手抬着护头时锁骨被手臂挡着，硬劈只会劈在他前臂上。等到垂手的瞬间再出手——这一技打的就是对方放松的那一秒。'},
+    {img:'assets/sakotsu-1.svg',jp:'振りかぶり',cn:'举刀过头·并指成刀蓄势',desc:'打击手五指并拢、拇指内扣成刀（和颜面打同一把刀），整只手举过头顶，刀刃朝下对准要劈的方向，肘微弯不要锁死。腰胯微微后坐、身体蓄势，像举起一把斧头。另一手护住胸口。举得高不是为了显摆：劈的距离越长、沉身压下去的体重越多，这一劈越重。'},
+    {img:'assets/sakotsu-2.svg',jp:'手刀鎖骨打ち下ろし',cn:'沉身下劈·刀刃劈锁骨',desc:'沉身、转腰，把手刀从头顶直劈下来，刀刃砍在对方锁骨上。轨迹是竖直向下的劈，不是斜着拍：手臂被身体的下沉带着走，命中瞬间手腕锁死、整只手绷成铁板，体重全压在刀刃这一条线上。劈中锁骨的痛感会窜到整条手臂——他护头的手一麻，头就露出来了。'},
+    {img:'assets/sakotsu-3.svg',jp:'残心',cn:'残心·收手护头',desc:'劈完立刻把手收回护住面部，腰转回正对对方。下劈的收势最容易顺着惯性把手停在低处——手停在腰边，头就空了。劈完就收，收回来的手顺势握回拳护头；如果这一劈打麻了他的手臂，正是跟进的时机，但先把自己的头护住再跟进。'},
+  ],
+  tips:['先看对方的手：垂手、手放低、刚出完招没收回时劈锁骨；他双手护头时别硬劈。','举刀过头再劈：劈的距离越长、沉身压的体重越多，这一劈越重。','力量来自沉身压体重：身体下沉带手臂下劈，不要只用手臂往下砸。','游戏里按 G（或「劈锁骨」按钮）：高段判定，威力比手刀横砍大、距离略短、起手略慢。'],
+  frames:[
+    {dur:0.28,ease:'io',pose:KAMAE},
+    {dur:0.15,ease:'io',pose:P({hipX:-4,torso:-10,head:6,fSh:152,fEl:42,bSh:86,bEl:94,fHip:24,fKnee:20,fAnk:80,bHip:-22,bKnee:24,bAnk:80})},
+    {dur:0.09,ease:'out',pose:P({hipX:8,torso:16,head:12,fSh:76,fEl:14,fSwing:0.15,bSh:82,bEl:96,fHip:26,fKnee:24,fAnk:80,bHip:-20,bKnee:28,bAnk:80})},
+    {dur:0.10,ease:'linear',pose:P({hipX:8,torso:16,head:12,fSh:76,fEl:14,fSwing:0.15,bSh:82,bEl:96,fHip:26,fKnee:24,fAnk:80,bHip:-20,bKnee:28,bAnk:80})},
+    {dur:0.26,ease:'io',pose:KAMAE},
+  ],
+  atk:{zone:'high',damage:13,range:94,win:[2,0.10,1.0]},
+},
 ];
 const TECH_BY_ID={}; for(const t of TECHNIQUES)TECH_BY_ID[t.id]=t;
 // 预计算攻击判定窗绝对时间
@@ -1131,14 +1161,14 @@ zh:{
     +'<span><b>绕后</b> 绕到身后逼其转身</span>'
     +'<span><b>前踢</b> <kbd>J</kbd></span><span><b>中段回旋踢</b> <kbd>K</kbd></span>'
     +'<span><b>高段回旋踢</b> <kbd>L</kbd></span><span><b>下段扫踢</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span><span><b>正拳上段突</b> <kbd>P</kbd></span><span><b>正拳顎打</b> <kbd>[</kbd></span><span><b>下突</b> <kbd>]</kbd></span><span><b>里拳正面打</b> <kbd>\\</kbd></span><span><b>里拳左右打</b> <kbd>;</kbd></span><span><b>里拳脾脏打</b> <kbd>\'</kbd></span><span><b>里拳回打</b> <kbd>,</kbd></span><span><b>横肘打</b> <kbd>.</kbd></span><span><b>上提肘打</b> <kbd>/</kbd></span><span><b>下砸肘打</b> <kbd>N</kbd></span><span><b>手刀颜面打</b> <kbd>M</kbd></span>',
-  touch:{block:['防','防御'],sotoblock:'外受',uchiblock:'内受',gedanblock:'下段払',comboblock:'双受',mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳',sayu:'左右打',hizo:'脾脏打',mawashi:'回打',hiji:'横肘',hijiage:'上提肘',hijioroshi:'下砸肘',shuto:'手刀'},
+    +'<span><b>逆突</b> <kbd>I</kbd></span><span><b>正拳中段突</b> <kbd>O</kbd></span><span><b>正拳上段突</b> <kbd>P</kbd></span><span><b>正拳顎打</b> <kbd>[</kbd></span><span><b>下突</b> <kbd>]</kbd></span><span><b>里拳正面打</b> <kbd>\\</kbd></span><span><b>里拳左右打</b> <kbd>;</kbd></span><span><b>里拳脾脏打</b> <kbd>\'</kbd></span><span><b>里拳回打</b> <kbd>,</kbd></span><span><b>横肘打</b> <kbd>.</kbd></span><span><b>上提肘打</b> <kbd>/</kbd></span><span><b>下砸肘打</b> <kbd>N</kbd></span><span><b>手刀颜面打</b> <kbd>M</kbd></span><span><b>手刀锁骨下劈</b> <kbd>G</kbd></span>',
+  touch:{block:['防','防御'],sotoblock:'外受',uchiblock:'内受',gedanblock:'下段払',comboblock:'双受',mae:'前踢',chudan:'中段踢',jodan:'高段踢',gedan:'下段踢',zuki:'逆突',seiken:'中段突',jodanzuki:'上段突',ago:'顎打',shita:'下突',uraken:'里拳',sayu:'左右打',hizo:'脾脏打',mawashi:'回打',hiji:'横肘',hijiage:'上提肘',hijioroshi:'下砸肘',shuto:'手刀',sakotsu:'劈锁骨'},
   prev:'← 上一步', next:'下一步 →', tipsTitle:'💡 初学者要点', applyTitle:'🥋 实战应用', goSpar:'去对战试试',
   slowOff:'▶️ 常速', slowOn:'🐢 慢放 ×0.5', slowTip:'慢动作回放（快捷键 M）',
   replayOff:'🔁 回放', replay05:'🔁 回放 ×0.5', replay025:'🔁 回放 ×0.25', replayTip:'全动作慢动作回放（快捷键 R）', replayLabel:'🔁 全动作回放', learned:'已学 ✓', progress:(n,m)=>`教学进度 ${n}/${m}（看完最后一步打勾）`,
   stanceHead:'站姿库 · STANCES', stanceSoon:'S1–S14 全部补齐 · 共 14 种站姿', stanceFront:'正面', stanceTop:'俯视图 · 脚位与脚尖方向（红框=前脚）',
   stanceLbl:{feet:'脚尖',knee:'膝盖',weight:'重心',use:'用途'}, stanceWF:'前脚', stanceWB:'后脚',
-  footer:['WazaLab v0.53 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
+  footer:['WazaLab v0.54 Demo','AxisMotion','FormBuddy 姊妹项目','动作演示为教学示意，请在有资质教练指导下练习'],
   blocked:'防住了!', dodged:'闪避!', lockElbow:'锁肘!', sweepAway:'扫开了!', combo:n=>`${n} 连击！`, winTitle:'勝!',
   winSub:(cn,mx)=>`漂亮！${cn}终结了对手，最高连击 ${mx}。再来一局？`,
   loseSub:'被 AI 终结了……去教学模式练练那招，再回来复仇！',
@@ -1167,14 +1197,14 @@ en:{
     +'<span><b>Circle</b> get behind to force a turn</span>'
     +'<span><b>Front kick</b> <kbd>J</kbd></span><span><b>Mid roundhouse</b> <kbd>K</kbd></span>'
     +'<span><b>High roundhouse</b> <kbd>L</kbd></span><span><b>Low kick</b> <kbd>U</kbd></span>'
-    +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span><span><b>Seiken jodan</b> <kbd>P</kbd></span><span><b>Ago uchi</b> <kbd>[</kbd></span><span><b>Shita zuki</b> <kbd>]</kbd></span><span><b>Uraken</b> <kbd>\\</kbd></span><span><b>Sayu uraken</b> <kbd>;</kbd></span><span><b>Hizo uraken</b> <kbd>\'</kbd></span><span><b>Mawashi uraken</b> <kbd>,</kbd></span><span><b>Yoko hiji</b> <kbd>.</kbd></span><span><b>Rising elbow</b> <kbd>/</kbd></span><span><b>Downward elbow</b> <kbd>N</kbd></span><span><b>Shuto ganmen</b> <kbd>M</kbd></span>',
-  touch:{block:['Block','hold'],sotoblock:'Soto',uchiblock:'Uchi',gedanblock:'Gedan',comboblock:'Double',mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken',sayu:'Sayu',hizo:'Hizo',mawashi:'Mawashi',hiji:'Elbow',hijiage:'Rising Elbow',hijioroshi:'Down Elbow',shuto:'Shuto'},
+    +'<span><b>Reverse punch</b> <kbd>I</kbd></span><span><b>Seiken chudan</b> <kbd>O</kbd></span><span><b>Seiken jodan</b> <kbd>P</kbd></span><span><b>Ago uchi</b> <kbd>[</kbd></span><span><b>Shita zuki</b> <kbd>]</kbd></span><span><b>Uraken</b> <kbd>\\</kbd></span><span><b>Sayu uraken</b> <kbd>;</kbd></span><span><b>Hizo uraken</b> <kbd>\'</kbd></span><span><b>Mawashi uraken</b> <kbd>,</kbd></span><span><b>Yoko hiji</b> <kbd>.</kbd></span><span><b>Rising elbow</b> <kbd>/</kbd></span><span><b>Downward elbow</b> <kbd>N</kbd></span><span><b>Shuto ganmen</b> <kbd>M</kbd></span><span><b>Shuto sakotsu</b> <kbd>G</kbd></span>',
+  touch:{block:['Block','hold'],sotoblock:'Soto',uchiblock:'Uchi',gedanblock:'Gedan',comboblock:'Double',mae:'Front',chudan:'Mid',jodan:'High',gedan:'Low',zuki:'Punch',seiken:'Chudan',jodanzuki:'Jodan',ago:'Ago',shita:'Shita',uraken:'Uraken',sayu:'Sayu',hizo:'Hizo',mawashi:'Mawashi',hiji:'Elbow',hijiage:'Rising Elbow',hijioroshi:'Down Elbow',shuto:'Shuto',sakotsu:'Sakotsu'},
   prev:'← Prev', next:'Next →', tipsTitle:'💡 Tips for beginners', applyTitle:'🥋 How to Apply It', goSpar:'Try it in sparring',
   slowOff:'▶️ Normal', slowOn:'🐢 Slow-mo ×0.5', slowTip:'Slow-motion replay (shortcut: M)',
   replayOff:'🔁 Replay', replay05:'🔁 Replay ×0.5', replay025:'🔁 Replay ×0.25', replayTip:'Full-technique slow-mo replay (shortcut: R)', replayLabel:'🔁 FULL REPLAY', learned:'Learned ✓', progress:(n,m)=>`Progress ${n}/${m} (finish the last step to check off)`,
   stanceHead:'Stance Library · 立ち方', stanceSoon:'S1–S14 complete · all 14 stances', stanceFront:'FRONT', stanceTop:'Top view · foot placement & toe direction (red = front foot)',
   stanceLbl:{feet:'Feet',knee:'Knees',weight:'Weight',use:'Used for'}, stanceWF:'Front', stanceWB:'Back',
-  footer:['WazaLab v0.53 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
+  footer:['WazaLab v0.54 Demo','AxisMotion','Sister project of FormBuddy','Demos are for teaching — practice under a qualified instructor'],
   blocked:'Blocked!', dodged:'Dodged!', lockElbow:'Elbow locked!', sweepAway:'Swept away!', combo:n=>`${n} HITS!`, winTitle:'You Win!',
   winSub:(cn,mx)=>`Beautiful! Finished with ${cn}, max combo ${mx}. Rematch?`,
   loseSub:'Finished by the AI… drill that technique in Tutorial mode, then come back for revenge!',
@@ -1203,14 +1233,14 @@ ja:{
     +'<span><b>回り込み</b> 背後に回って相手を振り向かせる</span>'
     +'<span><b>前蹴り</b> <kbd>J</kbd></span><span><b>中段回し蹴り</b> <kbd>K</kbd></span>'
     +'<span><b>上段回し蹴り</b> <kbd>L</kbd></span><span><b>下段蹴り</b> <kbd>U</kbd></span>'
-    +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span><span><b>正拳上段突き</b> <kbd>P</kbd></span><span><b>正拳顎打ち</b> <kbd>[</kbd></span><span><b>下突き</b> <kbd>]</kbd></span><span><b>裏拳正面打ち</b> <kbd>\\</kbd></span><span><b>裏拳左右打ち</b> <kbd>;</kbd></span><span><b>裏拳脾臓打ち</b> <kbd>\'</kbd></span><span><b>裏拳回し打ち</b> <kbd>,</kbd></span><span><b>横肘打ち</b> <kbd>.</kbd></span><span><b>肘打ち上げ</b> <kbd>/</kbd></span><span><b>肘打ち下ろし</b> <kbd>N</kbd></span><span><b>手刀顔面打ち</b> <kbd>M</kbd></span>',
-  touch:{block:['防御','長押し'],sotoblock:'外受け',uchiblock:'内受け',gedanblock:'下段払い',comboblock:'二重受け',mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳',sayu:'左右打ち',hizo:'脾臓打ち',mawashi:'回し打ち',hiji:'横肘打ち',hijiage:'肘打ち上げ',hijioroshi:'肘打ち下ろし',shuto:'手刀顔面打ち'},
+    +'<span><b>逆突き</b> <kbd>I</kbd></span><span><b>正拳中段突き</b> <kbd>O</kbd></span><span><b>正拳上段突き</b> <kbd>P</kbd></span><span><b>正拳顎打ち</b> <kbd>[</kbd></span><span><b>下突き</b> <kbd>]</kbd></span><span><b>裏拳正面打ち</b> <kbd>\\</kbd></span><span><b>裏拳左右打ち</b> <kbd>;</kbd></span><span><b>裏拳脾臓打ち</b> <kbd>\'</kbd></span><span><b>裏拳回し打ち</b> <kbd>,</kbd></span><span><b>横肘打ち</b> <kbd>.</kbd></span><span><b>肘打ち上げ</b> <kbd>/</kbd></span><span><b>肘打ち下ろし</b> <kbd>N</kbd></span><span><b>手刀顔面打ち</b> <kbd>M</kbd></span><span><b>手刀鎖骨打ち下ろし</b> <kbd>G</kbd></span>',
+  touch:{block:['防御','長押し'],sotoblock:'外受け',uchiblock:'内受け',gedanblock:'下段払い',comboblock:'二重受け',mae:'前蹴り',chudan:'中段',jodan:'上段',gedan:'下段',zuki:'逆突き',seiken:'中段突き',jodanzuki:'上段突き',ago:'顎打ち',shita:'下突き',uraken:'裏拳',sayu:'左右打ち',hizo:'脾臓打ち',mawashi:'回し打ち',hiji:'横肘打ち',hijiage:'肘打ち上げ',hijioroshi:'肘打ち下ろし',shuto:'手刀顔面打ち',sakotsu:'手刀鎖骨打ち下ろし'},
   prev:'← 前へ', next:'次へ →', tipsTitle:'💡 初心者のポイント', applyTitle:'🥋 実戦での使い方', goSpar:'組手で試す',
   slowOff:'▶️ 通常速度', slowOn:'🐢 スロー ×0.5', slowTip:'スロー再生（ショートカット M）',
   replayOff:'🔁 再生', replay05:'🔁 再生 ×0.5', replay025:'🔁 再生 ×0.25', replayTip:'全技スロー再生（ショートカット R）', replayLabel:'🔁 フル再生', learned:'習得 ✓', progress:(n,m)=>`進捗 ${n}/${m}（最後のステップでチェック）`,
   stanceHead:'立ち方ライブラリ · STANCES', stanceSoon:'S1–S14 完成 · 全14種の立ち方', stanceFront:'正面', stanceTop:'上面図 · 足の位置とつま先の向き（赤枠=前足）',
   stanceLbl:{feet:'つま先',knee:'膝',weight:'重心',use:'用途'}, stanceWF:'前足', stanceWB:'後足',
-  footer:['WazaLab v0.53 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
+  footer:['WazaLab v0.54 Demo','AxisMotion','FormBuddy の姉妹プロジェクト','演武は指導用です。有資格の指導者のもとで練習してください'],
   blocked:'受けた！', dodged:'回避！', lockElbow:'肘を制した！', sweepAway:'払った！', combo:n=>`${n} ヒット！`, winTitle:'勝ち！',
   winSub:(cn,mx)=>`見事！${cn}でフィニッシュ、最大 ${mx} ヒット。もう一試合？`,
   loseSub:'AI にやられた…練習モードでその技を磨いて、リベンジしよう！',
@@ -1376,6 +1406,13 @@ shuto:{en:'Shuto Ganmen Uchi (Knife-Hand Face Strike)',steps:[
   {img:'assets/shuto-3.svg',en:'Zanshin \u2014 Pull the Hand Back to Guard',edesc:'Pull the hand straight back to guard your face and turn the waist back to face them. An open knife hand loves to linger outside showing off \u2014 leave it hanging with fingers spread and they can grab your fingers or counter straight through. Chop and recover, closing the hand back into a guarding fist as it returns.'}],
   apply:'Chop across their face, temple or neck with the knife hand: fingers pressed together straight, thumb tucked into the palm, the little-finger edge of the hand tightened into a blade, and the waist turning to swing that blade across. The striking surface is far narrower than a fist, so the same power lands on one line \u2014 on the temple or the side of the neck it far outdoes a punch \u2014 and an open hand reaches a hand-length farther than a fist, outranging the backfist. The five shuto techniques start here: ganmen uchi is the straight horizontal chop, followed by the downward collarbone chop, the thrusting collarbone strike, the inner chop and the spleen chop \u2014 get the blade shape and the chopping path right first, and the other four are changes of direction and target.',
   tips:['Make the blade first: fingers together with no gaps, thumb tucked into the palm, wrist flat, blade and forearm in one line.','Chop with the edge, never slap with the palm: the striking surface is the little-finger edge, and at impact the wrist locks so the whole hand is one iron plate.','The power comes from turning the waist: wind the hips to load, then turn back and let the waist carry shoulder and arm across \u2014 do not just swing the arm sideways.','In-game, press M (or the Shuto button): a high-zone strike with more reach and slightly more power than the mawashi backfist, for chopping across the face.']},
+sakotsu:{en:'Shuto Sakotsu Uchi Oroshi (Knife-Hand Collarbone Chop)',steps:[
+  {en:'Kamae \u2014 Watch Their Hands',edesc:'Standard sparring stance. This technique starts by reading their hands: when their hands drop, hang low, or have not yet recovered after a strike, the collarbone is exposed; when both hands are up guarding the head, the forearms cover it and a forced chop only lands on a forearm. Strike in the moment their hands drop \u2014 this technique punishes the one second they relax.'},
+  {img:'assets/sakotsu-1.svg',en:'Raise the Blade Overhead',edesc:'Form the same knife hand as ganmen uchi \u2014 fingers pressed together, thumb tucked in \u2014 and raise the whole hand above your head, blade facing down toward the target, elbow slightly bent and never locked. Sit the hips back a little and load the body like raising an axe, the other hand guarding your chest. Raising high is not for show: the longer the chopping path, the more body weight you can drop into it, and the heavier the chop.'},
+  {img:'assets/sakotsu-2.svg',en:'Drop the Body and Chop the Collarbone',edesc:'Sink your weight, turn the waist (Koshi), and chop the knife hand straight down from overhead so the edge lands on their collarbone (Sakotsu). The path is a vertical chop, not a slanted slap: the sinking body carries the arm down, and at impact the wrist locks and the whole hand tightens into an iron plate with your full weight on that one edge. A chop on the collarbone sends pain down the whole arm \u2014 once their guarding hand goes numb, their head is open.'},
+  {img:'assets/sakotsu-3.svg',en:'Zanshin \u2014 Pull the Hand Back to Guard',edesc:'Pull the hand straight back to guard your face and turn the waist back to face them. A downward chop loves to follow its momentum and stop low \u2014 leave the hand by your waist and your head is empty. Chop and recover, closing the hand back into a guarding fist; if the chop numbed their arm, that is your moment to follow up, but guard your own head first.'}],
+  apply:'When their hands drop, hang low, or have not recovered after a strike, raise the knife hand and chop down onto their collarbone (Sakotsu). The collarbone is a thin bone across the top of the chest with no muscle padding over it, so the edge of the hand lands straight on bone: the pain shoots into the shoulder and the whole arm goes numb and useless \u2014 disable the hand that guards their head, and everything after is easy. Ganmen uchi chops across; this chops down: raised overhead and driven by sinking body weight rather than arm strength, it hits harder than the horizontal chop. The price is a big, readable windup and shorter range, so never force it against raised hands \u2014 wait for them to drop.',
+  tips:['Read their hands first: chop the collarbone when their hands drop, hang low, or have not recovered; never force it against a raised guard.','Raise the blade overhead before chopping: the longer the path, the more body weight drops into it, and the heavier the chop.','The power is sinking body weight: let the dropping body carry the arm down, never just swing the arm downward.','In-game, press G (or the Sakotsu button): a high-zone chop, harder than the horizontal shuto but slightly shorter in range and slower to start.']},
 };
 const TECH_JA={
 jodan:{name:'上段回し蹴り',steps:[
@@ -1529,6 +1566,13 @@ shuto:{name:'手刀顔面打ち',steps:[
   {img:'assets/shuto-3.svg',title:'残心・手を戻して頭を守る',desc:'切った後はすぐに手を戻して顔をガードし、腰を返して相手へ正対する。開いた手刀は外に残して見せびらかしたくなる。指を開いたまま手を宙に残せば、相手に指を掴まれるか、そのまま反撃される。切ったら戻し、戻す手は拳に戻してガードする。'}],
   apply:'手刀で相手の顔、こめかみ、首を横へ切る。指を真っすぐ揃え、親指を掌に折り込み、手の小指側の縁を刃に締め、腰を返してその刃を横へ振る。打撃面は拳よりはるかに狭く、同じ力が一本の線に乗るため、こめかみや首の側面では拳をはるかに上回る。開いた手は拳より手一つ分長く、裏拳より間合いも遠い。手刀の五技はここから始まる。顔面打ちは正面の横切りであり、次に鎖骨への打ち下ろし、鎖骨への打ち込み、内打ち、脾臓打ちが続く。まず刃の形と切る軌道を正しく覚えれば、残りの四技は方向と目標の変更である。',
   tips:['まず刃を作る。指を隙間なく揃え、親指を掌に折り込み、手首を平らにし、刃と前腕を一直線にする。','掌で叩かず刃で切る。打撃面は小指側の縁であり、当たる瞬間に手首を固定して手全体を一枚の鉄板にする。力は腰の回転から来る。腰を捻って溜め、返して肩と腕を横へ運ばせ、腕だけを横へ振ってはならない。','ゲームでは M キー（または手刀ボタン）で上段判定の手刀顔面打ちになる。裏拳回し打ちより間合いが遠く威力も少し大きい。']},
+sakotsu:{name:'手刀鎖骨打ち下ろし',steps:[
+  {title:'構え・相手の手を見る',desc:'標準的な組手の構え。この技はまず相手の手を見る。手が下がっている、低く垂れている、あるいは打ち終わってまだ戻っていないとき、鎖骨が開いている。両手を上げて頭を守っているときは前腕が鎖骨を覆い、無理に切っても前腕に当たるだけである。手が下がった瞬間に打つ。この技は相手が油断した一秒を突く。'},
+  {img:'assets/sakotsu-1.svg',title:'刀を頭上に振りかぶる',desc:'顔面打ちと同じ手刀を作り（指を揃え、親指を折り込む）、手全体を頭の上に振りかぶる。刃は下へ向け、肘は少し曲げて固めない。腰を少し引いて体に溜めを作り、斧を振り上げるように構える。もう一方の手は胸をガードする。高く振りかぶるのは見せびらかしではない。切る距離が長いほど落とせる体重が増え、切りは重くなる。'},
+  {img:'assets/sakotsu-2.svg',title:'体を沈めて鎖骨を切り下ろす',desc:'体を沈め、腰を返し、手刀を頭上から真っすぐ切り下ろして刃を相手の鎖骨に当てる。軌道は斜めの叩きではなく垂直の切りである。沈む体が腕を下へ運び、当たる瞬間に手首を固定し、手全体を一枚の鉄板にして体重のすべてを刃の一線に乗せる。鎖骨への一撃は腕全体に痛みを走らせる。頭を守る手が痺れれば、頭が開く。'},
+  {img:'assets/sakotsu-3.svg',title:'残心・手を戻して頭を守る',desc:'切った後はすぐに手を戻して顔をガードし、腰を返して相手へ正対する。打ち下ろしは勢いのまま低い位置で止まりやすい。手を腰の側に残せば頭が空く。切ったら戻し、戻す手は拳に戻してガードする。この一撃で相手の腕が痺れたなら追撃の好機であるが、まず自分の頭を守ってから追う。'}],
+  apply:'相手の手が下がっている、低く垂れている、あるいは打ち終わってまだ戻っていないときに、手刀を振りかぶって鎖骨へ切り下ろす。鎖骨は胸の上部を横切る細い骨で、筋肉のクッションがないため、手刀の刃が骨に直接当たる。痛みは肩へ走り、腕全体が痺れて使えなくなる。頭を守る手を潰せば、その後はどうにでもなる。顔面打ちは横へ切り、これは下へ切る。頭上に振りかぶり、腕の力ではなく沈む体重で打つため、横切りより重い。代償は大きく読みやすい振りかぶりと短い間合いであり、上げられた手に対して無理に切ってはならない。手が下がるのを待つ。',
+  tips:['まず相手の手を見る。手が下がっている、垂れている、戻っていないときに鎖骨を切り、上げられたガードには無理に切らない。切る前に刀を頭上に振りかぶる。距離が長いほど落とせる体重が増え、切りは重くなる。','力は沈む体重である。落ちる体に腕を下へ運ばせ、腕だけで下へ振ってはならない。','ゲームでは G キー（または手刀鎖骨打ち下ろしボタン）で上段判定の切り下ろしになる。横の手刀より威力は大きいが間合いは少し短く出も少し遅い。']},
 };
 const STATLBL={zh:{速度:'速度',距离:'距离',威力:'威力'},en:{速度:'Speed',距离:'Range',威力:'Power'},ja:{速度:'スピード',距离:'間合い',威力:'威力'}};
 function techName(t){return LANG==='zh'?t.cn:(LANG==='ja'?TECH_JA[t.id].name:TECH_EN[t.id].en);}
@@ -1975,9 +2019,9 @@ function tryHit(att,def){
    think: 思考间隔(秒,越小反应越快); block: 格挡概率; blockLow: 残血格挡概率
    dodge: 闪避概率; atkP: 进入攻击范围时出招概率; atkCd: 出招后冷却(秒); pool: 出招池 */
 const DIFFS={
-  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','shuto']},
-  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','shuto','jodan']},
-  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','seiken','jodanzuki','jodanzuki','ago','ago','shita','shita','uraken','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','shuto','jodan','jodan']},
+  easy:  {label:'简单',labelEn:'Easy',labelJa:'簡単',  think:[0.30,0.48],block:0.15,blockLow:0.30,dodge:0.12,atkP:0.40,atkCd:[1.4,2.2],pool:['gedan','gedan','chudan','chudan','mae','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','shuto','sakotsu']},
+  normal:{label:'普通',labelEn:'Normal',labelJa:'普通',think:[0.22,0.37],block:0.32,blockLow:0.50,dodge:0.30,atkP:0.62,atkCd:[0.9,1.8],pool:['gedan','gedan','chudan','chudan','mae','zuki','zuki','seiken','jodanzuki','ago','shita','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','shuto','sakotsu','jodan']},
+  hard:  {label:'困难',labelEn:'Hard',labelJa:'難しい',  think:[0.12,0.20],block:0.55,blockLow:0.70,dodge:0.48,atkP:0.78,atkCd:[0.5,1.0],pool:['gedan','chudan','chudan','mae','mae','zuki','seiken','jodanzuki','jodanzuki','ago','ago','shita','shita','uraken','uraken','sayu','hizo','mawashi','hiji','hijiage','hijioroshi','shuto','sakotsu','jodan','jodan']},
 };
 let aiDiff='normal', pickerOpen=false;
 function diffLabel(){ const d=DIFFS[aiDiff]; return LANG==='zh'?d.label:(LANG==='ja'?d.labelJa:d.labelEn); }
@@ -2342,7 +2386,7 @@ function dojoReplayPose(t){
 /* ================= 输入 ================= */
 const keys={left:false,right:false,up:false,down:false,block:false,sotoblock:false,uchiblock:false,gedanblock:false,comboblock:false};
 const KEYMAP={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Space:'block',KeyB:'sotoblock',KeyV:'uchiblock',KeyC:'gedanblock',KeyX:'comboblock'}; // v0.52: X=双受(防中+下段)
-const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken',KeyP:'jodanzuki',BracketLeft:'ago',BracketRight:'shita',Backslash:'uraken',Semicolon:'sayu',Quote:'hizo',Comma:'mawashi',Period:'hiji',Slash:'hijiage',KeyN:'hijioroshi',KeyM:'shuto'}; // v0.53: M=手刀颜面打(教学模式 M 仍是慢放,模式不同不冲突)
+const ATKMAP={KeyJ:'mae',KeyK:'chudan',KeyL:'jodan',KeyU:'gedan',KeyI:'zuki',KeyO:'seiken',KeyP:'jodanzuki',BracketLeft:'ago',BracketRight:'shita',Backslash:'uraken',Semicolon:'sayu',Quote:'hizo',Comma:'mawashi',Period:'hiji',Slash:'hijiage',KeyN:'hijioroshi',KeyM:'shuto',KeyG:'sakotsu'}; // v0.54: G=手刀锁骨下劈
 window.addEventListener('keydown',e=>{
   if(KEYMAP[e.code]||ATKMAP[e.code]) e.preventDefault();
   if(e.repeat) return;
